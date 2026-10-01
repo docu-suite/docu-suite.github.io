@@ -1,0 +1,54 @@
+file:
+  name: e52c64d6ae0b0d46d3209697fac915754c5918577c5d1a15d814cc151b4ed121.docm
+  sha256: e52c64d6ae0b0d46d3209697fac915754c5918577c5d1a15d814cc151b4ed121
+  size: 16427
+  container: ooxml_zip
+  format: docm
+  office_family: word
+  metadata:
+    author: southpaw
+    last_saved_by: southpaw
+    company: Hewlett-Packard
+    application: Microsoft Office Word
+    created: 2019-12-10T17:24:00Z
+    modified: 2019-12-10T17:35:00Z
+  features:
+    vba_project: true
+  inherited_features:
+    vba_project: true
+# [... 91 lines omitted ...]
+  vba_projects:
+  - source: word/vbaProject.bin
+    source_sha256: 3a7c88ba1705c2282b4381a1022d33244c7c1001e6c0a28a29b711df629ec129
+    codepage: 1252
+    name: Project
+    id: '{2DE21ED8-BA05-43B4-8CCF-C09F0A6136A2}'
+    protected: true
+    protection:
+      cmg_len: 24
+      dpb_len: 20
+      gc_len: 22
+    entries:
+    - kind: document
+      name: ThisDocument
+      raw_value: ThisDocument/&H00000000
+    possible_vba_stomping: true
+    modules:
+    - name: ThisDocument
+      kind: document_or_class
+      stream: ThisDocument
+      sha256: a2306c66f7dde52037186dc2d0a856deb04b3a03b265afd48f1bd41ec285bf94
+      stream_size: 3017
+      stream_sha256: 2573caf027ec6bb8592cf3e55a70f85c649385d1ffbf90e568c08af127f6e53e
+      pcode:
+        compiled_sha256: 4fcdadee5a00ba5eb4fe5c939d02356bbdcbad576da32849a04e403088ef74e8
+        version: 163
+        vba_version: 7
+        line_count: 36
+        source_comparison:
+          possible_stomping: true
+          pcode_token_count: 25
+          missing_token_count: 24
+          missing_name_count: 17
+          missing_string_count: 7
+# [... 36 lines omitted ...]

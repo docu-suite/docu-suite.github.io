@@ -1,0 +1,51 @@
+---
+import { ArrowUpRight, Copy, Download, FileUp, Terminal, X, FileSearch } from '@lucide/astro';
+import type { AnalysisResult } from '../data/analysis';
+import '../styles/workbench.css';
+
+interface Props { example?: AnalysisResult; tabbed?: boolean; id?: string; minimal?: boolean; }
+const { example, tabbed = false, id = 'case-panel', minimal = false } = Astro.props;
+const artifact = example?.artifacts.find(item => item.kind === example.initial);
+const titleId = `${id}-title`;
+---
+<div class="workbench" data-panel id={id} role={tabbed ? 'tabpanel' : 'region'} aria-labelledby={example ? (tabbed ? `tab-${example.id}` : titleId) : undefined} aria-label={example ? undefined : 'Your document analysis'} tabindex="0">
+  <slot name="summary">
+  <div class="document-summary">
+    <div class="document-bar">
+      <div class="document-identity"><h2 id={titleId} data-title>{example?.title ?? 'Open an Office document'}</h2><p data-detail>{example?.detail ?? 'Browser analysis / 32 MiB maximum'}</p></div>
+      {!example && <div class="file-controls" data-file-controls>
+        <label class="strict-control"><input type="checkbox" data-strict /> Strict</label>
+        <label class="file-select button button-outline"><FileUp size={15} /><span>Open file</span><input type="file" data-file aria-label="Open a document" /></label>
+        <button type="button" class="icon-button" data-clear hidden aria-label="Clear file"><X size={18} /><span class="button-tooltip">Clear file</span></button>
+      </div>}
+    </div>
+    <div class="case-note" data-note-area><p data-note>{example?.note ?? 'Static summary only. No upload or execution. Limits: 32 MiB, 20 seconds, 256 MiB WASM memory. A summary is not a safety verdict.'}</p></div>
+  </div>
+  </slot>
+  <div class="output-console">
+    <div class="output-toolbar">
+      <slot name="toolbar-background" />
+      <label class="output-select"><span class="sr-only">Output</span><select data-output aria-label="Output" disabled={!example}>{example ? example.artifacts.map(item => <option value={item.kind} selected={item.kind === example.initial}>{item.label}</option>) : <option value="summary">docu / summary</option>}</select></label>
+      <div class="output-actions">
+        <slot name="output-controls" />
+        {!minimal && <>
+          <button type="button" class="icon-button" data-copy-output aria-label="Copy output" disabled={!artifact}><Copy size={17} /><span class="button-tooltip" data-copy-label>Copy output</span></button>
+          <button type="button" class="icon-button" data-download aria-label="Download output" disabled={!artifact}><Download size={17} /><span class="button-tooltip">Download output</span></button>
+        </>}
+      </div>
+    </div>
+    <div class="output-surface" data-surface>
+      <div class="output-content" data-content hidden={!artifact}>
+        <div class="output-command"><span data-prompt aria-hidden="true"><Terminal size={17} /></span><code data-command>{artifact?.command}</code></div>
+        <pre class="output-code" data-pre tabindex="0" aria-label="Analysis output"><code data-text>{artifact?.text}</code></pre>
+      </div>
+      <div class="output-empty" data-empty hidden={!!artifact}>
+        <FileSearch size={35} stroke-width={1.4} />
+        <h3 data-empty-title>Drop your document here</h3>
+        <p data-empty-detail>Or open a file above. Nothing is uploaded.</p>
+        <button type="button" class="button button-outline" data-cancel hidden><X size={16} /> Cancel analysis</button>
+      </div>
+    </div>
+    {!minimal && <div class="output-status"><span data-status role="status" aria-live="polite">{artifact?.caption ?? 'Ready for a document'}</span><a data-source href={artifact?.source} hidden={!artifact?.source} target="_blank" rel="noreferrer">Source <ArrowUpRight size={13} /></a></div>}
+  </div>
+</div>

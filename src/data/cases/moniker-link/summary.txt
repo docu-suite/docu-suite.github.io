@@ -1,0 +1,26 @@
+Document
+  file: 1a0ae5111173961e39cb12222c215437a2ea6e4c29f39d04fbcd9e0bde94e4e6.eml
+  size: 579 bytes
+  container: text document
+  format: Internet message (.eml/message-rfc822)
+  office family: Outlook
+  encrypted: no
+
+Features
+  VBA project: no
+  XLM macros: unknown
+  DDE indicators: no
+  exploit indicators: yes
+  embedded objects: 0
+  external relationships: 0
+
+Inherited features
+  VBA project: no
+  XLM macros: unknown
+  DDE indicators: no
+  exploit indicators: yes
+  embedded objects: 0
+  external relationships: 0
+
+Exploits
+  - CVE-2024-21413 at mail/message evidence=remote file moniker hyperlink starts at text offset 0x1da; composite moniker target: file[:]///\\10[.]10[.]111[.]111\share\test.rtf!anything

@@ -1,0 +1,12 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import AnalysisWorkbench from '../components/AnalysisWorkbench.astro';
+---
+<SiteLayout page="analysis" title="Online analysis | docu" description="Inspect an Office document locally in your browser. Get a static summary and JSON results without uploading the file.">
+  <AnalysisWorkbench mode="file" />
+</SiteLayout>
+<script>
+  import { setupWorkbench } from '../scripts/workbench';
+  const root = document.querySelector<HTMLElement>('[data-workbench]');
+  if (root) setupWorkbench(root, { mode: 'file' });
+</script>

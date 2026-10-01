@@ -1,0 +1,32 @@
+Document
+  file: 25b3886499f9fcb3402c1b02f3200cdcc0af03d8ebf524daed0ff647be197333.pub
+  size: 79607808 bytes
+  container: CFB compound file
+  format: Microsoft Publisher document (.pub)
+  office family: Publisher
+  encrypted: no
+  CFB streams: 153
+  CFB storages: 37
+
+Metadata
+  codepage: 1251
+  author: Дімка
+
+Features
+  VBA project: no
+  XLM macros: unknown
+  DDE indicators: no
+  exploit indicators: no
+  embedded objects: 31
+  external relationships: 0
+
+Inherited features
+  VBA project: no
+  XLM macros: unknown
+  DDE indicators: no
+  exploit indicators: no
+  embedded objects: 31
+  external relationships: 0
+
+Hints
+  - Dynamic document surfaces found; run `docu-emul <file>` for a unified behavior trace

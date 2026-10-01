@@ -1,0 +1,10 @@
+---
+import { Copy, Check } from '@lucide/astro';
+interface Props { text: string; label?: string; }
+const { text, label = 'Copy command' } = Astro.props;
+---
+<button class="icon-button copy-button" type="button" data-copy={text} aria-label={label} title={label}>
+  <Copy size={17} class="copy-icon" />
+  <Check size={17} class="check-icon" />
+  <span class="button-tooltip" aria-hidden="true">{label}</span>
+</button>

@@ -1,0 +1,4 @@
+== Unified Trace ==
+DOC:document                                     , Load              , opened Excel 97-2003 workbook (.xls); container: CFB compound file
+DOC:document                                     , Load              , XLM workbook loaded; entry point: unknown
+DOC:document                                     , EmulationFlow     , XLM flow: no-entrypoint

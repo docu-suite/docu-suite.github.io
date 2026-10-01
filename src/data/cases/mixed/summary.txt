@@ -1,0 +1,36 @@
+Document
+  file: 344a1f99e4916f2b88f098735397a2b4bb02179022dadb7d482fa8a8eb429183.xls
+  size: 330752 bytes
+  container: CFB compound file
+  format: Excel 97-2003 workbook (.xls)
+  office family: Excel
+  encrypted: no
+  CFB streams: 16
+  CFB storages: 3
+
+Metadata
+  codepage: 1251
+  application: Microsoft Excel
+  created: 16.09.2006 00:00:00 UTC
+  modified: 10.12.2020 23:39:31 UTC
+
+Features
+  VBA project: yes
+  XLM macros: yes
+  DDE indicators: no
+  exploit indicators: no
+  embedded objects: 0
+  external relationships: 0
+
+Inherited features
+  VBA project: yes
+  XLM macros: yes
+  DDE indicators: no
+  exploit indicators: no
+  embedded objects: 0
+  external relationships: 0
+
+Hints
+  - Dynamic document surfaces found; run `docu-emul <file>` for a unified behavior trace
+  - XLM macro sheets found; run `docu-xlm trace <file>` for a trace
+  - VBA project found; run `docu-vba <file>` to print or unpack modules

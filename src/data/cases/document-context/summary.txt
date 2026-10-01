@@ -1,0 +1,37 @@
+Document
+  file: e64763d05790dfd592318d1739bca32689518848077cc072b3bc59fd5e2636b4.doc
+  size: 694272 bytes
+  container: CFB compound file
+  format: Word 97-2003 document (.doc)
+  office family: Word
+  encrypted: no
+  CFB streams: 15
+  CFB storages: 5
+
+Metadata
+  codepage: 1252
+  author: Windows User;y 62F8R2TTfN3
+  last saved by: Windows User
+  application: Microsoft Office Word
+  created: 25.02.2020 13:49:00 UTC
+  modified: 25.02.2020 14:05:00 UTC
+
+Features
+  VBA project: yes
+  XLM macros: unknown
+  DDE indicators: no
+  exploit indicators: no
+  embedded objects: 4
+  external relationships: 0
+
+Inherited features
+  VBA project: yes
+  XLM macros: unknown
+  DDE indicators: no
+  exploit indicators: no
+  embedded objects: 4
+  external relationships: 0
+
+Hints
+  - Dynamic document surfaces found; run `docu-emul <file>` for a unified behavior trace
+  - VBA project found; run `docu-vba <file>` to print or unpack modules

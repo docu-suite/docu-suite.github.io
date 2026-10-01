@@ -1,0 +1,64 @@
+file:
+  name: 00bc76898f07f18122f386b890d79c9338d223a5b5c89213a4bbf1040bccfa28.rtf
+  sha256: 00bc76898f07f18122f386b890d79c9338d223a5b5c89213a4bbf1040bccfa28
+  size: 266659
+  container: rtf
+  format: rtf
+  office_family: word
+  features:
+    embedded_objects: true
+  inherited_features:
+    embedded_objects: true
+  rtf:
+    object_groups: 5
+    objdata_groups: 3
+    has_obfuscated_objdata: true
+    objects:
+    - id: 0
+      sha256: 4efebb54635b6a6e39c064b0712252d90892390b466987b6af548bab8c109b7e
+      size: 74
+      malformed_ole:
+        ole_version: 1281
+        format_id: 2
+        class_name_hint: Otkloadr.WRAssembly.1
+        data_size: 1
+        data_sha256: 559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd
+        warnings:
+        - class name contains embedded binary data
+    - id: 1
+      sha256: 4fc55018236941ed4abfe81da15c9c4e294798ea7e1e6df96883b3eb7d75da3b
+      size: 3055
+      cfb:
+        sector_size: 512
+        fat_sector_count: 1
+        first_directory_sector: 4294967041
+        stream_count: 0
+        storage_count: 0
+        warnings:
+        - 'CFB strict reader rejected input; using tolerant directory recovery: CFB header declares invalid first directory sector 0xFFFFFF01'
+      file:
+        sha256: 279a4a558ecb902d50cfcd5bf93de3db2ebd999eee5abdc0866929aee0eee23c
+        size: 3026
+        container: cfb
+        format: unknown
+        office_family: unknown
+        warnings:
+        - 'CFB strict reader rejected input; using tolerant directory recovery: CFB header declares invalid first directory sector 0xFFFFFF01'
+        cfb:
+          sector_size: 512
+          fat_sector_count: 1
+          first_directory_sector: 4294967041
+          stream_count: 0
+          storage_count: 0
+          warnings:
+          - 'CFB strict reader rejected input; using tolerant directory recovery: CFB header declares invalid first directory sector 0xFFFFFF01'
+    - id: 2
+      sha256: 66b8859462ee6a302f8a35beb2632263a80c102f4db53cd6be0feca7e18abcea
+      size: 50242
+      ole:
+        ole_version: 1281
+        format_id: 2
+        format: embedded
+        class_name: Word.Document.12
+        data_size: 50176
+        data_sha256: c793c522b0ef5dd9193e7bca68ec93ae3dbd0bfef562e6fa1aed7d4c67579a29

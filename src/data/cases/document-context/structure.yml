@@ -1,0 +1,49 @@
+file:
+  name: e64763d05790dfd592318d1739bca32689518848077cc072b3bc59fd5e2636b4.doc
+  sha256: e64763d05790dfd592318d1739bca32689518848077cc072b3bc59fd5e2636b4
+  size: 694272
+  container: cfb
+  format: doc
+  office_family: word
+  metadata:
+    codepage: 1252
+    author: Windows User;y 62F8R2TTfN3
+    last_saved_by: Windows User
+    application: Microsoft Office Word
+    created: 25.02.2020 13:49:00 UTC
+    modified: 25.02.2020 14:05:00 UTC
+  features:
+    vba_project: true
+    embedded_objects: true
+  inherited_features:
+    vba_project: true
+    embedded_objects: true
+# [... 122 lines omitted ...]
+  vba_projects:
+  - source: e64763d05790dfd592318d1739bca32689518848077cc072b3bc59fd5e2636b4.doc
+    source_sha256: e64763d05790dfd592318d1739bca32689518848077cc072b3bc59fd5e2636b4
+    codepage: 1252
+    name: Teri
+    id: '{00000000-0000-0000-0000-000000000000}'
+    protected: true
+    protection:
+      cmg_len: 24
+      dpb_len: 74
+      gc_len: 18
+    entries:
+    - kind: document
+      name: ThisDocument
+      raw_value: ThisDocument/&H00000000
+    modules:
+    - name: ThisDocument
+      kind: document_or_class
+      stream: ThisDocument
+      sha256: 4e9ba539b7ac791e1daab81ad55fdf4f160b073657e78075a4e8e80a7f0ab3e9
+      stream_size: 8615
+      stream_sha256: 07e2ceddf6427d4485a43bc4d38e1ec9dd463f41ea03083457222bbad00e8782
+      pcode:
+        compiled_sha256: 50041e781e3e0b24bb78da48f157e66af999e6723e065285c101bbc0ca924712
+        version: 166
+        vba_version: 7
+        is_64bit: true
+        line_count: 126

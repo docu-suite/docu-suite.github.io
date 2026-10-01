@@ -1,0 +1,44 @@
+---
+import { Pause, Play } from '@lucide/astro';
+import DocumentIcon from './DocumentIcon.astro';
+import ResultViewer from './ResultViewer.astro';
+import { examples } from '../data/analysis';
+import '../styles/hero.css';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const example = examples.find(example => example.id === 'stomping');
+if (!example) throw new Error('Missing featured case: stomping');
+const serializedExample = JSON.stringify(example).replace(/</g, '\\u003c');
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-content">
+    <div class="hero-intro">
+      <p class="hero-meta"><span>CLI tools</span><span>Online analysis</span><span>Rust crates</span></p>
+      <h1 id="hero-title">Document analysis suite</h1>
+      <div class="hero-copy">
+        <p>View a brief summary. Inspect structure. Emulate behavior. Unpack. Decrypt. Detect.</p>
+        <p>Standalone and quick: no Office installation, external tools or payload execution needed.</p>
+      </div>
+      <div class="hero-actions">
+        <a href={`${base}/analysis/`} class="button button-primary">Analyze your file <DocumentIcon /></a>
+      </div>
+    </div>
+    <div class="hero-demo">
+      <div data-featured-case>
+        <ResultViewer example={example} id="featured-case-panel" minimal>
+          <div slot="summary" class="hero-case-header">
+            <div class="hero-case-title"><DocumentIcon malicious /><h2>Demo case: <span id="featured-case-panel-title" data-title>{example.title}</span></h2></div>
+            <a class="hero-case-link" href={`${base}/examples/#case-${example.id}`} aria-label={`See more about ${example.title}`}>see more...</a>
+          </div>
+          <span slot="toolbar-background" class="slideshow-progress" data-slideshow-progress aria-hidden="true"></span>
+          <button slot="output-controls" type="button" class="icon-button" data-slideshow-toggle aria-label="Pause automatic output switching" hidden>
+            <span data-pause-icon><Pause size={16} /></span><span data-play-icon hidden><Play size={16} /></span>
+            <span class="button-tooltip" data-playback-label>Pause slideshow</span>
+          </button>
+        </ResultViewer>
+        <script type="application/json" data-featured-data set:html={serializedExample}></script>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="../scripts/featured-case.ts"></script>

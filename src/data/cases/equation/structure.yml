@@ -1,0 +1,71 @@
+file:
+  name: 4dd072326c89842129884f2c08c7f36d2b0bb11cda79987db5c9cbd927869d32.xlsx
+  sha256: 4dd072326c89842129884f2c08c7f36d2b0bb11cda79987db5c9cbd927869d32
+  size: 12117
+  container: ooxml_zip
+  format: xlsx
+  office_family: excel
+  metadata:
+    author: Asus
+    last_saved_by: Asus
+    application: Microsoft Excel
+    created: 2026-07-12T23:57:39Z
+    modified: 2026-07-12T23:58:59Z
+  features:
+    embedded_objects: true
+  inherited_features:
+    exploit_indicators: true
+    embedded_objects: true
+  relationships:
+  - id: rId1
+    type: officeDocument
+    target: xl/workbook.xml
+  - id: rId2
+    type: core-properties
+    target: docProps/core.xml
+  - id: rId3
+    type: extended-properties
+    target: docProps/app.xml
+  struct:
+# [... 24 lines omitted ...]
+  - path: xl/embeddings/oleObject1.bin
+    sha256: e7caf9dc39566ff8409886b994eb27ffaef276bdb92db32c442ac37cabf634b7
+    content_type: application/vnd.openxmlformats-officedocument.oleObject
+    part_kind: ole_object
+    file:
+      name: oleObject1.bin
+      sha256: e7caf9dc39566ff8409886b994eb27ffaef276bdb92db32c442ac37cabf634b7
+      size: 4096
+      container: cfb
+      format: unknown
+      office_family: unknown
+      features:
+        exploit_indicators: true
+      inherited_features:
+        exploit_indicators: true
+      exploits:
+      - cve: CVE-2018-0798
+        location: cfb/EqUaTiON natiVE
+        evidence:
+        - CFB byte stream; recovered CFB stream /EqUaTiON natiVE; embedded MTEF block; MTEF version 3 at payload offset 0x1c
+        - MATRIX record at payload offset 0x23
+        - NumberOfRows=0xec copies 60 bytes into 8-byte RowPartitionLineTypes buffer
+      cfb:
+        sector_size: 512
+        fat_sector_count: 1
+        first_directory_sector: 1
+        root_clsid: 0002CE02-0000-0000-C000-000000000046
+        root_clsid_info:
+          name: Microsoft Equation 3.0
+          references:
+          - hxxps[:]//gist[.]github[.]com/olafhartong/980e9cd51925ff06a5a3fdfb24fb96c2/16253a7ac2f7ae1ecf338790236297d6b28efa9f#file-windows-clsid-csv-L64
+        stream_count: 1
+        storage_count: 1
+        entries:
+        - path: /
+          type: storage
+        - path: /EqUaTiON natiVE
+          type: stream
+          size: 1783
+          sha256: d0e51f37fd955e3f2173fa5223c24e8019e6de6c06ef67124a4a16290d36b5a4
+# [... 58 lines omitted ...]

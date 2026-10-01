@@ -1,0 +1,28 @@
+Document
+  file: 0c626c82fa9649ae39a8958383008d6eef15d87f63efafdb1127fe6065975aa1.msg
+  size: 20480 bytes
+  container: CFB compound file
+  format: Outlook 97-2003 item file (.msg)
+  office family: Outlook
+  encrypted: no
+  CFB streams: 7
+  CFB storages: 2
+
+Features
+  VBA project: no
+  XLM macros: unknown
+  DDE indicators: no
+  exploit indicators: yes
+  embedded objects: 0
+  external relationships: 0
+
+Inherited features
+  VBA project: no
+  XLM macros: unknown
+  DDE indicators: no
+  exploit indicators: yes
+  embedded objects: 0
+  external relationships: 0
+
+Exploits
+  - CVE-2023-23397 at cfb evidence=MSG named property maps PSETID_Common/LID 0x851F to /__substg1.0_8000001F; PidLidReminderFileParameter UNC target \\192[.]0[.]2[.]123\share\reminder.wav

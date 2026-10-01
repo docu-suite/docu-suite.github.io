@@ -1,0 +1,39 @@
+file:
+  name: 025c93f193a9250beb21a9cbc0c6bd1c8f78cff9ebfea3d13c22a615c0cf91e2.xls
+  sha256: 025c93f193a9250beb21a9cbc0c6bd1c8f78cff9ebfea3d13c22a615c0cf91e2
+  size: 40960
+  container: cfb
+  format: xls
+  office_family: excel
+  metadata:
+    codepage: 1251
+    author: Posik
+    last_saved_by: Dream
+    application: Microsoft Excel
+    created: 05.06.2015 18:19:34 UTC
+    modified: 12.05.2022 07:00:33 UTC
+  features:
+    xlm_macros: true
+  inherited_features:
+    xlm_macros: true
+  cfb:
+    sector_size: 512
+    fat_sector_count: 1
+    first_directory_sector: 78
+    root_clsid: 00020820-0000-0000-C000-000000000046
+    root_clsid_info:
+      name: Microsoft Excel 97-2003 Worksheet
+      references:
+      - hxxps[:]//strontic[.]github[.]io/xcyclopedia/library/clsid_00020820-0000-0000-C000-000000000046.html
+      notes:
+      - 'ProgID: Excel.Sheet.8'
+    stream_count: 3
+    storage_count: 1
+    entries:
+    - path: /
+      type: storage
+    - path: /Workbook
+      type: stream
+      size: 31001
+      sha256: c0f669bd9f1345148de00b96c83155bfccb9cf8e3b379d0af9f85e69be8f0fb9
+# [... 46 lines omitted ...]

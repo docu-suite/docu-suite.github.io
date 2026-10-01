@@ -1,0 +1,34 @@
+Document
+  file: 2872142e625a14976128d49e5af9ffd5a623b8829539d85fdb82b1a4cbac729c.xlsm
+  size: 42806 bytes
+  container: OPC/OOXML ZIP package
+  format: Excel macro-enabled workbook (.xlsm)
+  office family: Excel
+  encrypted: no
+  OOXML parts: 34
+
+Metadata
+  application: Microsoft Excel
+  created: 2020-01-28T19:47:00Z
+  modified: 2023-01-22T12:03:00Z
+
+Features
+  VBA project: yes
+  XLM macros: no
+  DDE indicators: no
+  exploit indicators: no
+  embedded objects: 0
+  external relationships: 6
+
+Inherited features
+  VBA project: yes
+  XLM macros: no
+  DDE indicators: no
+  exploit indicators: no
+  embedded objects: 0
+  external relationships: 6
+
+Hints
+  - Dynamic document surfaces found; run `docu-emul <file>` for a unified behavior trace
+  - VBA project found; run `docu-vba <file>` to print or unpack modules
+  - External relationships found; review remote template/link behavior

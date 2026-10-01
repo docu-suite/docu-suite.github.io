@@ -1,0 +1,32 @@
+file:
+  name: d727163d625801916093ef36fe820961ed4afe5df16b2b4a2ee1f845eeb2a30a.xls
+  sha256: d727163d625801916093ef36fe820961ed4afe5df16b2b4a2ee1f845eeb2a30a
+  size: 54272
+  container: cfb
+  format: xls
+  office_family: excel
+  metadata:
+    codepage: 1252
+    author: gxYiXNToTZ
+    last_saved_by: Administrator
+    application: Microsoft Excel
+    created: 18.11.2020 12:04:29 UTC
+    modified: 18.11.2020 12:04:30 UTC
+  features:
+    xlm_macros: true
+  inherited_features:
+    xlm_macros: true
+  cfb:
+    sector_size: 512
+    fat_sector_count: 1
+    first_directory_sector: 104
+    root_clsid: 00020820-0000-0000-C000-000000000046
+    root_clsid_info:
+      name: Microsoft Excel 97-2003 Worksheet
+      references:
+      - hxxps[:]//strontic[.]github[.]io/xcyclopedia/library/clsid_00020820-0000-0000-C000-000000000046.html
+      notes:
+      - 'ProgID: Excel.Sheet.8'
+    stream_count: 3
+    storage_count: 1
+# [... 53 lines omitted ...]

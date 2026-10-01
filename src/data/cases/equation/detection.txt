@@ -1,0 +1,10 @@
+docu-detect
+  file: 4dd072326c89842129884f2c08c7f36d2b0bb11cda79987db5c9cbd927869d32.xlsx
+  verdict: suspicious
+
+Detections
+  - docu_cve_2018_0798_equation_editor_matrix
+      target: 4dd072326c89842129884f2c08c7f36d2b0bb11cda79987db5c9cbd927869d32.xlsx!xl/embeddings/oleObject1.bin
+      description: Document contains an Equation Editor MATRIX record overflow matching CVE-2018-0798
+      severity: high
+      hash: 4dd072326c89842129884f2c08c7f36d2b0bb11cda79987db5c9cbd927869d32

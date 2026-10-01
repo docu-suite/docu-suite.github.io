@@ -1,0 +1,15 @@
+docu-detect
+  file: 4a07fc55279b8bdb3566cb8e289d07785fdd5694bde1956caa01a6cb93aff6ed.lnk
+  verdict: suspicious
+
+Detections
+  - docu_cve_2025_50154_shell_link_ntlm_leak
+      target: 4a07fc55279b8bdb3566cb8e289d07785fdd5694bde1956caa01a6cb93aff6ed.lnk
+      description: Windows Shell Link uses a remote SMB binary target with local shell32[.]dll icon matching CVE-2025-50154
+      severity: high
+      hash: 4a07fc55279b8bdb3566cb8e289d07785fdd5694bde1956caa01a6cb93aff6ed
+  - docu_cve_2025_59214_shell_link_ntlm_leak
+      target: 4a07fc55279b8bdb3566cb8e289d07785fdd5694bde1956caa01a6cb93aff6ed.lnk
+      description: Windows Shell Link uses a remote SMB binary target with local shell32[.]dll icon matching CVE-2025-59214
+      severity: high
+      hash: 4a07fc55279b8bdb3566cb8e289d07785fdd5694bde1956caa01a6cb93aff6ed

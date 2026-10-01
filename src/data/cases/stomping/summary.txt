@@ -1,0 +1,36 @@
+Document
+  file: e52c64d6ae0b0d46d3209697fac915754c5918577c5d1a15d814cc151b4ed121.docm
+  size: 16427 bytes
+  container: OPC/OOXML ZIP package
+  format: Word macro-enabled document (.docm)
+  office family: Word
+  encrypted: no
+  OOXML parts: 14
+
+Metadata
+  author: southpaw
+  last saved by: southpaw
+  company: Hewlett-Packard
+  application: Microsoft Office Word
+  created: 2019-12-10T17:24:00Z
+  modified: 2019-12-10T17:35:00Z
+
+Features
+  VBA project: yes
+  XLM macros: unknown
+  DDE indicators: no
+  exploit indicators: no
+  embedded objects: 0
+  external relationships: 0
+
+Inherited features
+  VBA project: yes
+  XLM macros: unknown
+  DDE indicators: no
+  exploit indicators: no
+  embedded objects: 0
+  external relationships: 0
+
+Hints
+  - Dynamic document surfaces found; run `docu-emul <file>` for a unified behavior trace
+  - VBA project found; run `docu-vba <file>` to print or unpack modules

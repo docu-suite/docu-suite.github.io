@@ -1,0 +1,17 @@
+== Brute Force ==
+file: 0f237a64ff686766f47ec95d4cda2180ec40edc9ec5d625be4194b991eaacc9a.xls
+scheme: XLS BIFF8 RC4
+explicit words: 1
+charset: 0123456789abcdefghijklmnopqrstuvwxyz len 1..10 (3760620109779060 candidates)
+threads: 1
+progress: disabled
+hit validation: format verifier + available decrypted sanity checks
+
+== Hashcat Export ==
+mode: 9700
+hash: $oldoffice$0*6fc2f6be3c82f40114bbc41c5624ca4c*b8e0b5485506e79c7dbcb18e7f6b0e36*7275a5a1c02e8e55b20c6d5e976eb621
+collider stage 1: mode 9710 mask ?b?b?b?b?b
+collider stage 2: mode 9720 hash $oldoffice$0*6fc2f6be3c82f40114bbc41c5624ca4c*b8e0b5485506e79c7dbcb18e7f6b0e36*7275a5a1c02e8e55b20c6d5e976eb621:<stage1-hex>
+collider note: stage 1 output is key material, not the workbook password
+
+found password: encrypted

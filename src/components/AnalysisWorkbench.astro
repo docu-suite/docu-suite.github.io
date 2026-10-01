@@ -1,0 +1,22 @@
+---
+import { FileUp } from '@lucide/astro';
+import type { AnalysisResult } from '../data/analysis';
+import ResultViewer from './ResultViewer.astro';
+
+type Props = { mode: 'examples'; examples: AnalysisResult[] } | { mode: 'file' };
+const isExample = Astro.props.mode === 'examples';
+const examples = Astro.props.mode === 'examples' ? Astro.props.examples : [];
+---
+<section id="analysis" class="analysis-section section-anchor" aria-labelledby="analysis-title">
+  <div class="wrap">
+    <h1 id="analysis-title" class="sr-only">{isExample ? 'Demo cases' : 'Online analysis'}</h1>
+    <div class="analysis-workspace" data-workbench={Astro.props.mode}>
+      {isExample && <div class="case-tabs" data-case-tabs role="tablist" aria-label="Demo cases">
+        {examples.map((example, index) => <button type="button" role="tab" id={`tab-${example.id}`} data-case-tab={example.id} aria-controls="case-panel" aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1}>{example.title}</button>)}
+      </div>}
+      <ResultViewer example={examples[0]} tabbed={isExample} />
+      {!isExample && <div class="drop-overlay" data-drop-overlay hidden><FileUp size={32} /><strong>Analyze this file locally</strong></div>}
+    </div>
+    <noscript><p>{isExample ? 'Enable JavaScript to switch demo cases.' : 'Enable JavaScript to analyze your own file.'}</p></noscript>
+  </div>
+</section>

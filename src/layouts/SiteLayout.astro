@@ -1,0 +1,53 @@
+---
+import '@fontsource-variable/manrope';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+import { ArrowUpRight, FileScan, Menu, X } from '@lucide/astro';
+
+interface Props {
+  title: string;
+  description: string;
+  page: 'home' | 'examples' | 'analysis';
+}
+const { title, description, page } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const repo = 'https://github.com/docu-suite/docu';
+const pages = [
+  { id: 'home', label: 'Home', href: `${base}/` },
+  { id: 'examples', label: 'Demo cases', href: `${base}/examples/` },
+  { id: 'analysis', label: 'Online analysis', href: `${base}/analysis/` },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#181a1b" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href={new URL(pages.find(item => item.id === page)!.href, Astro.site)} />
+    <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a href={`${base}/`} class="wordmark" aria-label="docu home"><FileScan size={25} stroke-width={1.8} /><span>docu<span class="brand-dot">.</span></span></a>
+        <button type="button" class="icon-button menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><Menu class="menu-open" size={23} /><X class="menu-close" size={23} /></button>
+        <nav id="navigation" aria-label="Main navigation">
+          {pages.map(item => <a href={item.href} aria-current={page === item.id ? 'page' : undefined}>{item.label}</a>)}
+          <a href={repo} class="nav-github" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={16} /></a>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer"><div class="wrap footer-inner"><a href={`${base}/`} class="wordmark">docu<span class="brand-dot">.</span></a><div><a href={repo} target="_blank" rel="noreferrer">GitHub</a><a href="https://github.com/docu-suite/docu-set" target="_blank" rel="noreferrer">Corpus</a><a href="https://1ndahous3.github.io/blog/" target="_blank" rel="noreferrer">Author's blog</a></div></div></footer>
+    <div id="copy-status" class="sr-only" role="status" aria-live="polite"></div>
+    <script src="../scripts/site.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+---
+import { Bug, File, Search } from '@lucide/astro';
+interface Props { malicious?: boolean; }
+const { malicious = false } = Astro.props;
+---
+<span class="document-icon" aria-hidden="true">
+  <File size={26} stroke-width={1.6} />
+  <span class="document-icon-badge">
+    {malicious
+      ? <Bug class="document-icon-mark" size={18} stroke-width={1.8} />
+      : <Search class="document-icon-mark" size={18} stroke-width={2} />}
+  </span>
+</span>
+<style>
+  .document-icon { display: inline-block; position: relative; width: 32px; height: 30px; flex-shrink: 0; }
+  .document-icon > :global(svg) { position: absolute; left: 0; top: 0; }
+  .document-icon-badge { position: absolute; left: 12px; top: 10px; display: flex; padding: 1px; border-radius: 3px; background: var(--button-background); transition: background .15s; }
+</style>

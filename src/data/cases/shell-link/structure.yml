@@ -1,0 +1,24 @@
+file:
+  name: 4a07fc55279b8bdb3566cb8e289d07785fdd5694bde1956caa01a6cb93aff6ed.lnk
+  sha256: 4a07fc55279b8bdb3566cb8e289d07785fdd5694bde1956caa01a6cb93aff6ed
+  size: 1355
+  container: unknown
+  format: shell_link
+  office_family: unknown
+  features:
+    exploit_indicators: true
+  inherited_features:
+    exploit_indicators: true
+  exploits:
+  - cve: CVE-2025-50154
+    location: shell-link
+    evidence:
+    - Shell Link target path points to a remote SMB-hosted binary while IconLocation uses local shell32[.]dll
+    - 'target path: \\192[.]0[.]2[.]10\share\payload[.]exe'
+    - 'icon location: C:\Windows\System32\SHELL32[.]dll'
+  - cve: CVE-2025-59214
+    location: shell-link
+    evidence:
+    - Shell Link target path points to a remote SMB-hosted binary while IconLocation uses local shell32[.]dll
+    - 'target path: \\192[.]0[.]2[.]10\share\payload[.]exe'
+    - 'icon location: C:\Windows\System32\SHELL32[.]dll'

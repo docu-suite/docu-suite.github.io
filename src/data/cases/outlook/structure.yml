@@ -1,0 +1,61 @@
+file:
+  name: 0c626c82fa9649ae39a8958383008d6eef15d87f63efafdb1127fe6065975aa1.msg
+  sha256: 0c626c82fa9649ae39a8958383008d6eef15d87f63efafdb1127fe6065975aa1
+  size: 20480
+  container: cfb
+  format: outlook_msg
+  office_family: outlook
+  features:
+    exploit_indicators: true
+  inherited_features:
+    exploit_indicators: true
+  exploits:
+  - cve: CVE-2023-23397
+    location: cfb
+    evidence:
+    - MSG named property maps PSETID_Common/LID 0x851F to /__substg1.0_8000001F
+    - PidLidReminderFileParameter UNC target \\192[.]0[.]2[.]123\share\reminder.wav
+  cfb:
+    minor_version: 62
+    major_version: 4
+    byte_order: 65534
+    sector_shift: 12
+    sector_size: 4096
+    mini_sector_shift: 6
+    mini_sector_size: 64
+    fat_sector_count: 1
+    first_directory_sector: 1
+    root_clsid: 00020D0B-0000-0000-C000-000000000046
+    root_clsid_info:
+      name: Outlook 97-2003 Item
+      references:
+      - hxxps[:]//learn[.]microsoft[.]com/en-us/answers/questions/1922694/distinguish-compound-file-binary-format
+      - hxxps[:]//learn[.]microsoft[.]com/en-us/openspecs/exchange_server_protocols/ms-oxmsg/
+      - hxxps[:]//stackoverflow[.]com/questions/7957827/is-there-a-difference-between-the-outlook-msg-and-oft-file-formats
+      notes:
+      - MSG CFB root CLSID
+    stream_count: 7
+    storage_count: 2
+# [... 33 lines omitted ...]
+    outlook_message:
+      properties:
+      - stream: /__substg1.0_001A001F
+        property_id: '0x001A'
+        property_type: '0x001F'
+        name: PidTagMessageClass
+        value:
+          type: string
+          value: IPM.Appointment
+      - stream: /__substg1.0_0037001F
+        property_id: '0x0037'
+        property_type: '0x001F'
+        name: PidTagSubject
+        value:
+          type: string
+          value: Generated CVE-2023-23397 reminder UNC fixture
+      - stream: /__substg1.0_8000001F
+        property_id: '0x8000'
+        property_type: '0x001F'
+        value:
+          type: string
+          value: \\192[.]0[.]2[.]123\share\reminder.wav

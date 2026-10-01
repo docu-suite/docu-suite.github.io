@@ -1,0 +1,28 @@
+file:
+  name: 4783649b23f2750bdd236689d790a2182f43fca29e4e54e78ddae1664dd6baf6.slk
+  sha256: 4783649b23f2750bdd236689d790a2182f43fca29e4e54e78ddae1664dd6baf6
+  size: 1455
+  container: text
+  format: sylk
+  office_family: excel
+  features:
+    xlm_macros: true
+  inherited_features:
+    xlm_macros: true
+  sylk:
+    creator: WXL
+    macro_sheet: true
+    rows: 2
+    columns: 1
+    cells: 2
+    formulas: 2
+    names: 1
+    record_counts:
+      B: 1
+      C: 2
+      E: 1
+      F: 3
+      ID: 1
+      NN: 1
+      O: 1
+      P: 58

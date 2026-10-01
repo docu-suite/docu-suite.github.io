@@ -1,0 +1,57 @@
+file:
+  name: 0078fae36152dda270609a143aa492798288c232c43f9331dfea29251569cdfe.doc
+  sha256: 0078fae36152dda270609a143aa492798288c232c43f9331dfea29251569cdfe
+  size: 1805864
+  container: cfb
+  format: doc
+  office_family: word
+  metadata:
+    codepage: 936
+    author: 番茄花园
+    last_saved_by: User
+    company: 番茄花园
+    application: Microsoft Office Word
+    created: 30.05.2016 09:44:00 UTC
+    modified: 30.05.2016 09:44:00 UTC
+  features:
+    vba_project: true
+  inherited_features:
+    vba_project: true
+# [... 64 lines omitted ...]
+  vba_projects:
+  - source: 0078fae36152dda270609a143aa492798288c232c43f9331dfea29251569cdfe.doc
+    source_sha256: 0078fae36152dda270609a143aa492798288c232c43f9331dfea29251569cdfe
+    codepage: 936
+    name: Project
+    id: '{20E1A5DB-79BE-43E8-8913-799FF4A66793}'
+    protected: true
+    protection:
+      cmg_len: 24
+      dpb_len: 22
+      gc_len: 18
+    entries:
+    - kind: document
+      name: ThisDocument
+      raw_value: ThisDocument/&H00000000
+    possible_vba_stomping: true
+    modules:
+    - name: ThisDocument
+      kind: document_or_class
+      stream: ThisDocument
+      sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+      stream_size: 1654617
+      stream_sha256: 67cb3bb721e9fc6b529a6a894f945c66409b3f7909882b307070642d491d7e66
+      pcode:
+        compiled_sha256: 748e3cab8b4e61676034eb2ef5075eeaa0608cdf986d1e551c71fb704a0b98fa
+        version: 121
+        vba_version: 6
+        line_count: 1685
+        source_comparison:
+          possible_stomping: true
+          pcode_token_count: 43
+          missing_token_count: 43
+          missing_name_count: 35
+          missing_string_count: 8
+# [... 44 lines omitted ...]
+      warnings:
+      - 'source decompression failed at offset 860247 in "/Macros/VBA/ThisDocument": invalid input: invalid VBA compression chunk signature in header 0x617A; bytes: 01 0B B6 00 41 74 74 72 69 62 75 74 00 65 20 56'

@@ -1,0 +1,99 @@
+---
+import { ArrowUpRight, Blocks, Bot, Boxes, Check, ChevronDown, FileArchive, FileScan, FileText, FlaskConical, KeyRound, Layers, Route, Scale, Search, ShieldCheck, Terminal } from '@lucide/astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import CopyButton from '../components/CopyButton.astro';
+import Hero from '../components/Hero.astro';
+
+const repo = 'https://github.com/docu-suite/docu';
+const build = `git clone ${repo}.git\ncd docu\ncargo build --release --workspace`;
+const formats = [
+  { name: 'Office documents', detail: 'Word, Excel, PowerPoint', extensions: '.doc .docx .docm .xls .xlsx .xlsm .xlsb .ppt .pptx .pptm', icon: FileText },
+  { name: 'Containers & attachments', detail: 'Outlook, RTF, OneNote, Publisher', extensions: '.msg .eml .rtf .one .pub', icon: Layers },
+  { name: 'Beyond the extension', detail: 'Macro sheets, DDE, objects, shortcuts', extensions: '.slk .csv .lnk .url + embedded OLE', icon: FileArchive },
+];
+const tools = [
+  { name: 'docu', icon: Search, title: 'Get your bearings', description: 'Identify the document and its features. Find the next useful command.' },
+  { name: 'docu-file', icon: FileScan, title: 'Look inside', description: 'Follow embedded objects, relationships, anomalies and exploit evidence.' },
+  { name: 'docu-emul', icon: Terminal, title: 'Recover behavior', description: 'Trace source VBA, compiled P-code and XLM in one document context.' },
+  { name: 'docu-detect', icon: ShieldCheck, title: 'Match the evidence', description: 'Detect suspicious patterns in structured document data and emulation results.' },
+  { name: 'docu-crypto', icon: KeyRound, title: 'Open encrypted files', description: 'Verify or recover passwords, decrypt supported Office formats and export hashes for hashcat.' },
+];
+const gems = [
+  {
+    icon: Boxes, title: 'A reusable Rust toolkit',
+    paragraphs: [
+      'Cross-platform crates and CLIs, with selected components also running in WASM.',
+      'No unsafe blocks in first-party Rust. Host actions are emulated without executing Office, shell commands or payloads.',
+      'Distribution of crates and CLI tools through crates.io is planned.',
+    ],
+  },
+  {
+    icon: Blocks, title: 'Focused, spec-driven code',
+    paragraphs: [
+      'Open on GitHub, with focused crates for parsers, emulators and Office crypto handling.',
+      'Format-specification references explain the parsing logic. Supported recovery from malformed input and malware tricks stays visible as warnings and evidence.',
+    ],
+  },
+  {
+    icon: Route, title: 'Execution flow heuristics',
+    paragraphs: [
+      'Explore plausible execution paths when entrypoints, host state or user input are unknown, to surface payloads, IOCs and useful behavior.',
+      'Call-graph inference, simulated inputs and document-wide emulation connect stages across VBA, P-code and XLM. Assumptions and partial results stay visible.',
+    ],
+  },
+  {
+    icon: FlaskConical, title: 'A corpus that tests the edge cases',
+    paragraphs: [
+      'Real malicious documents, including APT campaign samples, sit alongside generated Office documents with targeted properties and synthetic fixtures.',
+      'Strict tests check structure and behavior snapshots. Generated fixtures can also be validated against real Office.',
+    ],
+  },
+  {
+    icon: Scale, title: 'Apache-2.0, independently built',
+    paragraphs: [
+      'Public specifications, research and black-box comparisons with Office and other tools guide the implementation.',
+      'Development policy: no copied tool implementations, no decompilation or disassembly of proprietary applications.',
+    ],
+  },
+  {
+    icon: Bot, title: 'AI maintenance',
+    paragraphs: [
+      'AI tools assist with code development, result validation and automated testing.',
+      'CI agents and agent harnesses are planned to make ongoing maintenance and regression checks more efficient.',
+    ],
+  },
+];
+---
+<SiteLayout page="home" title="docu | Office document analysis suite" description="Look inside Office documents. docu combines recursive static inspection, VBA, P-code and XLM emulation, and structural exploit evidence in a Rust CLI suite.">
+      <Hero />
+
+      <section class="workflow-section" aria-labelledby="workflow-title">
+        <div class="wrap">
+          <div class="section-topline"><h2 id="workflow-title" class="eyebrow section-title">CLI tools</h2><a href={`${repo}#cli-tools`} target="_blank" rel="noreferrer" class="quiet-link">All tools <ArrowUpRight size={15} /></a></div>
+          <div class="workflow-grid">{tools.map(tool => <article class="workflow-item"><tool.icon size={23} stroke-width={1.6} /><code>{tool.name}</code><h3>{tool.title}</h3><p>{tool.description}</p></article>)}</div>
+        </div>
+      </section>
+      <section id="formats" class="formats-section section-anchor" aria-labelledby="formats-title">
+        <div class="wrap">
+          <h2 id="formats-title" class="eyebrow section-title">Supported formats</h2>
+          <div class="format-list">{formats.map(group => <div class="format-row"><group.icon size={23} /><div><h3>{group.name}</h3><p>{group.detail}</p></div><code>{group.extensions}</code></div>)}</div>
+          <details class="coverage-details"><summary>What does format support mean? <ChevronDown size={16} /></summary><p>Coverage depends on the format: recursive structure and metadata, macro extraction and emulation, or specific evidence such as DDE and exploit records. Recognition of a format does not imply complete emulation of every feature. <a href={`${repo}#supported-formats`} target="_blank" rel="noreferrer">Read the current scope <ArrowUpRight size={14} /></a></p></details>
+        </div>
+      </section>
+
+      <section class="dev-section" aria-labelledby="dev-title">
+        <div class="wrap">
+          <div class="section-topline"><h2 id="dev-title" class="eyebrow section-title">Dev gems</h2><a href={`${repo}/blob/HEAD/docs/ARCHITECTURE.md`} target="_blank" rel="noreferrer" class="quiet-link">Architecture <ArrowUpRight size={15} /></a></div>
+          <div class="dev-grid">{gems.map(gem => <article class="dev-gem"><gem.icon size={23} stroke-width={1.6} /><h3>{gem.title}</h3>{gem.paragraphs.map(paragraph => <p>{paragraph}</p>)}</article>)}</div>
+        </div>
+      </section>
+
+      <section id="start" class="start-section section-anchor" aria-labelledby="start-title">
+        <div class="wrap start-grid">
+          <div><h2 id="start-title" class="eyebrow section-title">Getting tools</h2><p>Build the suite, then start with a quick summary of a document you want to understand.</p><div class="start-meta"><Check size={16} /> Rust 1.91 or newer <span>/</span> Apache-2.0</div><a class="text-action" href={repo} target="_blank" rel="noreferrer">Source &amp; documentation <ArrowUpRight size={17} /></a></div>
+          <div class="install-terminal"><div class="install-title"><span>Build from source</span><CopyButton text={build} label="Copy build commands" /></div><pre><code>{build}</code></pre><div class="install-run"><span class="subtle">Then inspect a document</span><div><code>./target/release/docu path/to/document.docm</code><CopyButton text="./target/release/docu path/to/document.docm" /></div></div></div>
+        </div>
+      </section>
+      <section class="scope-note"><div class="wrap"><span class="eyebrow">Made for research</span><p>A tool for malware research and triage. Results expose recovery warnings and unresolved behavior. Use them as evidence for investigation; docu is not a primary, bypass-resistant detection engine.</p></div></section>
+</SiteLayout>
+<script src="../scripts/legacy-analysis-links.ts"></script>

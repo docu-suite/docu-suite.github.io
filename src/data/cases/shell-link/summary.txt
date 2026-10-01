@@ -1,0 +1,27 @@
+Document
+  file: 4a07fc55279b8bdb3566cb8e289d07785fdd5694bde1956caa01a6cb93aff6ed.lnk
+  size: 1355 bytes
+  container: unknown
+  format: Windows Shell Link (.lnk)
+  office family: unknown
+  encrypted: no
+
+Features
+  VBA project: no
+  XLM macros: unknown
+  DDE indicators: no
+  exploit indicators: yes
+  embedded objects: 0
+  external relationships: 0
+
+Inherited features
+  VBA project: no
+  XLM macros: unknown
+  DDE indicators: no
+  exploit indicators: yes
+  embedded objects: 0
+  external relationships: 0
+
+Exploits
+  - CVE-2025-50154 at shell-link evidence=Shell Link target path points to a remote SMB-hosted binary while IconLocation uses local shell32[.]dll; target path: \\192[.]0[.]2[.]10\share\payload[.]exe; icon location: C:\Windows\System32\SHELL32[.]dll
+  - CVE-2025-59214 at shell-link evidence=Shell Link target path points to a remote SMB-hosted binary while IconLocation uses local shell32[.]dll; target path: \\192[.]0[.]2[.]10\share\payload[.]exe; icon location: C:\Windows\System32\SHELL32[.]dll

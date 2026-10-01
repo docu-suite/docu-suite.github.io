@@ -1,0 +1,26 @@
+Document
+  file: 00bc76898f07f18122f386b890d79c9338d223a5b5c89213a4bbf1040bccfa28.rtf
+  size: 266659 bytes
+  container: RTF document
+  format: Rich Text Format document (.rtf)
+  office family: Word
+  encrypted: no
+
+Features
+  VBA project: no
+  XLM macros: unknown
+  DDE indicators: no
+  exploit indicators: no
+  embedded objects: 3
+  external relationships: 0
+
+Inherited features
+  VBA project: no
+  XLM macros: unknown
+  DDE indicators: no
+  exploit indicators: no
+  embedded objects: 4
+  external relationships: 0
+
+Hints
+  - Dynamic document surfaces found; run `docu-emul <file>` for a unified behavior trace

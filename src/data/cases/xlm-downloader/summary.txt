@@ -1,0 +1,37 @@
+Document
+  file: 025c93f193a9250beb21a9cbc0c6bd1c8f78cff9ebfea3d13c22a615c0cf91e2.xls
+  size: 40960 bytes
+  container: CFB compound file
+  format: Excel 97-2003 workbook (.xls)
+  office family: Excel
+  encrypted: no
+  CFB streams: 3
+  CFB storages: 1
+
+Metadata
+  codepage: 1251
+  author: Posik
+  last saved by: Dream
+  application: Microsoft Excel
+  created: 05.06.2015 18:19:34 UTC
+  modified: 12.05.2022 07:00:33 UTC
+
+Features
+  VBA project: no
+  XLM macros: yes
+  DDE indicators: no
+  exploit indicators: no
+  embedded objects: 0
+  external relationships: 0
+
+Inherited features
+  VBA project: no
+  XLM macros: yes
+  DDE indicators: no
+  exploit indicators: no
+  embedded objects: 0
+  external relationships: 0
+
+Hints
+  - Dynamic document surfaces found; run `docu-emul <file>` for a unified behavior trace
+  - XLM macro sheets found; run `docu-xlm trace <file>` for a trace

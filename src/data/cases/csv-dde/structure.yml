@@ -1,0 +1,19 @@
+file:
+  name: f8043ca569fd67ea76bf06b07567c4f6b4534e548689d40f6c80ddad4ba7fd92.csv
+  sha256: f8043ca569fd67ea76bf06b07567c4f6b4534e548689d40f6c80ddad4ba7fd92
+  size: 50
+  container: csv
+  format: csv
+  office_family: unknown
+  features:
+    dde_indicators: true
+  inherited_features:
+    dde_indicators: true
+  dde:
+  - format: csv
+    location: row[0]/cell[0]
+    kind: formula
+    expression: =cm[d]|'/k \..\..\..\Windows\System32\calc[.]exe'!A0
+    application: cm[d]
+    topic: /k \..\..\..\Windows\System32\calc[.]exe
+    item: A0

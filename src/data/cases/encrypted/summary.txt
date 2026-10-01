@@ -1,0 +1,37 @@
+Document
+  file: 0f237a64ff686766f47ec95d4cda2180ec40edc9ec5d625be4194b991eaacc9a.xls
+  size: 23040 bytes
+  container: CFB compound file
+  format: Excel 97-2003 workbook (.xls)
+  office family: Excel
+  encrypted: yes
+  CFB streams: 3
+  CFB storages: 1
+
+Metadata
+  codepage: 1252
+  author: user
+  last saved by: user
+  application: Microsoft Excel
+  created: 17.10.2018 12:30:05 UTC
+  modified: 17.10.2018 12:31:27 UTC
+
+Features
+  VBA project: no
+  XLM macros: unknown
+  DDE indicators: no
+  exploit indicators: no
+  embedded objects: 0
+  external relationships: 0
+
+Inherited features
+  VBA project: no
+  XLM macros: unknown
+  DDE indicators: no
+  exploit indicators: no
+  embedded objects: 0
+  external relationships: 0
+
+Hints
+  - Excel workbook detected; use `docu-xlm trace <file>` if XLM entry points are suspected
+  - Encrypted Office package detected; recover or provide a password before deep inspection

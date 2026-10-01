@@ -1,0 +1,52 @@
+file:
+  name: 2872142e625a14976128d49e5af9ffd5a623b8829539d85fdb82b1a4cbac729c.xlsm
+  sha256: 2872142e625a14976128d49e5af9ffd5a623b8829539d85fdb82b1a4cbac729c
+  size: 42806
+  container: ooxml_zip
+  format: xlsm
+  office_family: excel
+  metadata:
+    application: Microsoft Excel
+    created: 2020-01-28T19:47:00Z
+    modified: 2023-01-22T12:03:00Z
+  features:
+    vba_project: true
+    external_relationships: true
+  inherited_features:
+    vba_project: true
+    external_relationships: true
+# [... 245 lines omitted ...]
+  vba_projects:
+  - source: xl/vbaProject.bin
+    source_sha256: 2cf527edc95c82b63a84629456a441d5a25049246eb34bfc7ff9ab624459a135
+    codepage: 1252
+    name: VBAProject
+    id: '{00000000-0000-0000-0000-000000000000}'
+    protected: true
+    protection:
+      cmg_len: 26
+      dpb_len: 76
+      gc_len: 20
+    entries:
+    - kind: document
+      name: ThisWorkbook
+      raw_value: ThisWorkbook/&H00000000
+    - kind: document
+      name: Start
+      raw_value: Start/&H00000000
+    - kind: document
+      name: Learn more
+      raw_value: Learn more/&H00000000
+    modules:
+    - name: ThisWorkbook
+      kind: document_or_class
+      stream: ThisWorkbook
+      sha256: 978d1e056b7d751a23f9d6a395c8557ee09033335c7860a214b7b47e3c3ec9a4
+      stream_size: 633
+      stream_sha256: 3f64a0d021240cedcdd1baa74d5dbd813e0d62b98181c37338c35bcc30041f10
+    - name: Learn more
+      kind: document_or_class
+      stream: Learn more
+      sha256: 2380e2dde43ac164775a1f948b2978d862e3023d0899fcbf0b5d5c0d0660adb1
+      stream_size: 173
+      stream_sha256: b8a639244ab1f6baeb0508e8c1ad01fc019b2b2d31abfce09620ea6d3791b20f

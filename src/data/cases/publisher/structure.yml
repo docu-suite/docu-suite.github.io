@@ -1,0 +1,52 @@
+file:
+  name: 25b3886499f9fcb3402c1b02f3200cdcc0af03d8ebf524daed0ff647be197333.pub
+  sha256: 25b3886499f9fcb3402c1b02f3200cdcc0af03d8ebf524daed0ff647be197333
+  size: 79607808
+  container: cfb
+  format: pub
+  office_family: publisher
+  metadata:
+    codepage: 1251
+    author: Дімка
+  features:
+    embedded_objects: true
+  inherited_features:
+    embedded_objects: true
+  cfb:
+    sector_size: 512
+    fat_sector_count: 1215
+    first_directory_sector: 1
+    root_clsid: 00021201-0000-0000-00C0-000000000046
+    root_clsid_info:
+      name: Microsoft Publisher 97-2013 Document
+      references:
+      - hxxps[:]//windowsir[.]blogspot[.]com/2018/12/pub-file.html
+      - hxxps[:]//filext[.]com/file-extension/PUB
+      notes:
+      - Publisher CFB root CLSID
+    stream_count: 153
+    storage_count: 37
+    entries:
+    - path: /
+      type: storage
+# [... 24 lines omitted ...]
+    - path: /Objects
+      type: storage
+    - path: /Objects/Object 17
+      type: storage
+    - path: "/Objects/Object 17/\x01Ole"
+      type: stream
+      size: 20
+      sha256: c36c8a4b7dee703b9ce6e288032033b718feef01ca283cfaa4332a8334b2adf3
+    - path: "/Objects/Object 17/\x01CompObj"
+      type: stream
+      size: 77
+      sha256: 62148dec069e963bcac0fef49ac324c86caafb20f0c6cfe4fc5e2f21812070f7
+    - path: "/Objects/Object 17/\x02OlePres000"
+      type: stream
+      size: 906
+      sha256: 0f8679d43eadaf9c45c983e0dbffa3a08a9eaf43cec8941f87f6bf2b22032742
+    - path: "/Objects/Object 17/\x02OlePres001"
+      type: stream
+      size: 983592
+# [... 1009 lines omitted ...]

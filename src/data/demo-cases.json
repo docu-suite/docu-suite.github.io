@@ -1,0 +1,838 @@
+[
+  {
+    "id": "stomping",
+    "name": "e52c64d6ae0b0d46d3209697fac915754c5918577c5d1a15d814cc151b4ed121",
+    "title": "VBA stomping",
+    "detail": "DOCM / source vs P-code",
+    "note": "Source: a message box. P-code: download, save, run. This PuTTY demo exposes a source/P-code mismatch, not maliciousness of PuTTY.",
+    "initial": "trace",
+    "artifacts": [
+      {
+        "kind": "summary",
+        "file": "summary.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "structure",
+        "file": "structure.yml",
+        "caption": "CLI excerpt / IOCs defanged; omissions marked",
+        "source": "",
+        "run": {
+          "tool": "docu-file",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "trace",
+        "file": "trace.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu-emul",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "source",
+        "file": "source.vba",
+        "caption": "CLI excerpt / IOCs defanged; omissions marked",
+        "source": "",
+        "run": {
+          "tool": "docu-vba",
+          "args": [
+            "{sample}"
+          ]
+        }
+      }
+    ],
+    "extension": "docm"
+  },
+  {
+    "id": "source-vba",
+    "name": "2872142e625a14976128d49e5af9ffd5a623b8829539d85fdb82b1a4cbac729c",
+    "title": "Source VBA",
+    "detail": "XLSM / auto-entrypoint",
+    "note": "A Workbook_Open macro reconstructs a downloader command. Emulation connects the decoded string to its execution sink.",
+    "initial": "trace",
+    "artifacts": [
+      {
+        "kind": "summary",
+        "file": "summary.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "structure",
+        "file": "structure.yml",
+        "caption": "CLI excerpt / IOCs defanged; omissions marked",
+        "source": "",
+        "run": {
+          "tool": "docu-file",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "trace",
+        "file": "trace.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu-emul",
+          "args": [
+            "{sample}"
+          ]
+        }
+      }
+    ],
+    "extension": "xlsm"
+  },
+  {
+    "id": "document-context",
+    "name": "e64763d05790dfd592318d1739bca32689518848077cc072b3bc59fd5e2636b4",
+    "title": "VBA in context",
+    "detail": "DOC / control event",
+    "note": "An explicit control-event entrypoint stages script text and reaches an indirect Run call. Document and form context help reconstruct the behavior.",
+    "initial": "trace",
+    "artifacts": [
+      {
+        "kind": "summary",
+        "file": "summary.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "structure",
+        "file": "structure.yml",
+        "caption": "CLI excerpt / IOCs defanged; omissions marked",
+        "source": "",
+        "run": {
+          "tool": "docu-file",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "trace",
+        "file": "trace.txt",
+        "caption": "CLI output / IOCs defanged; long values shortened",
+        "source": "",
+        "run": {
+          "tool": "docu-emul",
+          "args": [
+            "{sample}",
+            "--vba-entry",
+            "Lopt_OnDisconnected"
+          ]
+        }
+      }
+    ],
+    "extension": "doc"
+  },
+  {
+    "id": "pcode-recovery",
+    "name": "0078fae36152dda270609a143aa492798288c232c43f9331dfea29251569cdfe",
+    "title": "P-code recovery",
+    "detail": "DOC / broken source",
+    "note": "Source decompression fails, but P-code reconstructs 607,248 payload bytes, file operations and VBA-project modification.",
+    "initial": "trace",
+    "artifacts": [
+      {
+        "kind": "summary",
+        "file": "summary.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "structure",
+        "file": "structure.yml",
+        "caption": "CLI excerpt / IOCs defanged; omissions marked",
+        "source": "",
+        "run": {
+          "tool": "docu-file",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "trace",
+        "file": "trace.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu-emul",
+          "args": [
+            "{sample}"
+          ]
+        }
+      }
+    ],
+    "extension": "doc"
+  },
+  {
+    "id": "embedded-ppt",
+    "name": "2027a5acbfea586f2d814fb57a97dcfce6c9d85c2a18a0df40811006d74aa7e3",
+    "title": "Embedded PPT",
+    "detail": "DOCX / nested PowerPoint",
+    "note": "The macro lives inside an embedded presentation. Call-graph inference finds a path; the trace keeps its uncertainty visible.",
+    "initial": "trace",
+    "artifacts": [
+      {
+        "kind": "summary",
+        "file": "summary.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "structure",
+        "file": "structure.yml",
+        "caption": "CLI excerpt / IOCs defanged; omissions marked; long values shortened",
+        "source": "",
+        "run": {
+          "tool": "docu-file",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "trace",
+        "file": "trace.txt",
+        "caption": "CLI output / IOCs defanged; long values shortened",
+        "source": "",
+        "run": {
+          "tool": "docu-emul",
+          "args": [
+            "{sample}"
+          ]
+        }
+      }
+    ],
+    "extension": "docx"
+  },
+  {
+    "id": "xlm-downloader",
+    "name": "025c93f193a9250beb21a9cbc0c6bd1c8f78cff9ebfea3d13c22a615c0cf91e2",
+    "title": "XLM downloader",
+    "detail": "XLS / Excel 4.0 macros",
+    "note": "Generated formulas lead to a native download call and an execution command. The trace follows the workbook, not just strings.",
+    "initial": "trace",
+    "artifacts": [
+      {
+        "kind": "summary",
+        "file": "summary.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "structure",
+        "file": "structure.yml",
+        "caption": "CLI excerpt / IOCs defanged; omissions marked",
+        "source": "",
+        "run": {
+          "tool": "docu-file",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "trace",
+        "file": "trace.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu-emul",
+          "args": [
+            "{sample}"
+          ]
+        }
+      }
+    ],
+    "extension": "xls"
+  },
+  {
+    "id": "string-builder",
+    "name": "d727163d625801916093ef36fe820961ed4afe5df16b2b4a2ee1f845eeb2a30a",
+    "title": "XLM string builder",
+    "detail": "XLS / generated formulas",
+    "note": "Character-by-character formula builders become file writes and script-launch actions after XLM emulation.",
+    "initial": "trace",
+    "artifacts": [
+      {
+        "kind": "summary",
+        "file": "summary.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "structure",
+        "file": "structure.yml",
+        "caption": "CLI excerpt / IOCs defanged; omissions marked",
+        "source": "",
+        "run": {
+          "tool": "docu-file",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "trace",
+        "file": "trace.txt",
+        "caption": "CLI excerpt / IOCs defanged; omissions marked",
+        "source": "",
+        "run": {
+          "tool": "docu-emul",
+          "args": [
+            "{sample}",
+            "--max-emulation-steps",
+            "250000"
+          ]
+        }
+      }
+    ],
+    "extension": "xls"
+  },
+  {
+    "id": "date-gate",
+    "name": "2702aafa7cbacf3d6d83653847f12e2cbe68c7cd943442bb761d6b1eb99495a5",
+    "title": "Date-gated XLM",
+    "detail": "XLS / emulated day = 25",
+    "note": "This decoder depends on DAY(NOW()). Setting the emulated day to 25 reveals the next stage without changing the sample.",
+    "initial": "trace",
+    "artifacts": [
+      {
+        "kind": "summary",
+        "file": "summary.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "trace",
+        "file": "trace.txt",
+        "caption": "CLI excerpt / IOCs defanged; omissions marked",
+        "source": "",
+        "run": {
+          "tool": "docu-emul",
+          "args": [
+            "--env",
+            "day=25",
+            "{sample}"
+          ]
+        }
+      }
+    ],
+    "extension": "xls"
+  },
+  {
+    "id": "encrypted",
+    "name": "0f237a64ff686766f47ec95d4cda2180ec40edc9ec5d625be4194b991eaacc9a",
+    "title": "Encrypted XLS",
+    "detail": "XLS / RC4 test fixture",
+    "note": "Identify BIFF8 RC4, recover a known fixture password, then inspect the workbook. No macro entrypoint is claimed.",
+    "initial": "crypto",
+    "artifacts": [
+      {
+        "kind": "summary",
+        "file": "summary.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "structure",
+        "file": "structure.yml",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu-file",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "crypto",
+        "file": "crypto.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu-crypto",
+          "args": [
+            "brute-pass",
+            "{sample}",
+            "--word",
+            "encrypted",
+            "--no-progress",
+            "--threads",
+            "1"
+          ]
+        }
+      },
+      {
+        "kind": "trace",
+        "file": "trace.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu-emul",
+          "args": [
+            "{sample}",
+            "--password",
+            "encrypted"
+          ]
+        }
+      }
+    ],
+    "extension": "xls"
+  },
+  {
+    "id": "mixed",
+    "name": "344a1f99e4916f2b88f098735397a2b4bb02179022dadb7d482fa8a8eb429183",
+    "title": "VBA meets XLM",
+    "detail": "XLS / cross-language flow",
+    "note": "XLM resolves a VBA entrypoint while P-code exposes a download call. The preview warning distinguishes partial execution.",
+    "initial": "trace",
+    "artifacts": [
+      {
+        "kind": "summary",
+        "file": "summary.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "structure",
+        "file": "structure.yml",
+        "caption": "CLI excerpt / IOCs defanged; omissions marked",
+        "source": "",
+        "run": {
+          "tool": "docu-file",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "trace",
+        "file": "trace.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu-emul",
+          "args": [
+            "{sample}"
+          ]
+        }
+      }
+    ],
+    "extension": "xls"
+  },
+  {
+    "id": "equation",
+    "name": "4dd072326c89842129884f2c08c7f36d2b0bb11cda79987db5c9cbd927869d32",
+    "title": "Equation exploit",
+    "detail": "XLSX / CVE-2018-0798",
+    "note": "An embedded Equation object copies 60 bytes into an 8-byte MTEF buffer. Structural evidence identifies CVE-2018-0798.",
+    "initial": "structure",
+    "artifacts": [
+      {
+        "kind": "summary",
+        "file": "summary.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "structure",
+        "file": "structure.yml",
+        "caption": "CLI excerpt / IOCs defanged; omissions marked",
+        "source": "",
+        "run": {
+          "tool": "docu-file",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "detection",
+        "file": "detection.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu-detect",
+          "args": [
+            "{sample}"
+          ]
+        }
+      }
+    ],
+    "extension": "xlsx"
+  },
+  {
+    "id": "shell-link",
+    "name": "4a07fc55279b8bdb3566cb8e289d07785fdd5694bde1956caa01a6cb93aff6ed",
+    "title": "Shell link",
+    "detail": "LNK / NTLM leak PoC",
+    "note": "A remote target and local icon match two CVE-specific structures. Parsed shortcut fields expose the NTLM leak pattern.",
+    "initial": "structure",
+    "artifacts": [
+      {
+        "kind": "summary",
+        "file": "summary.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "structure",
+        "file": "structure.yml",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu-file",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "detection",
+        "file": "detection.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu-detect",
+          "args": [
+            "{sample}"
+          ]
+        }
+      }
+    ],
+    "extension": "lnk"
+  },
+  {
+    "id": "rtf",
+    "name": "00bc76898f07f18122f386b890d79c9338d223a5b5c89213a4bbf1040bccfa28",
+    "title": "Nested RTF objects",
+    "detail": "RTF / nested containers",
+    "note": "Obfuscated object data, a damaged CFB and a Word document inside RTF. Recovery warnings remain part of the result.",
+    "initial": "structure",
+    "artifacts": [
+      {
+        "kind": "summary",
+        "file": "summary.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "structure",
+        "file": "structure.yml",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu-file",
+          "args": [
+            "{sample}"
+          ]
+        }
+      }
+    ],
+    "extension": "rtf"
+  },
+  {
+    "id": "sylk",
+    "name": "4783649b23f2750bdd236689d790a2182f43fca29e4e54e78ddae1664dd6baf6",
+    "title": "SYLK macro",
+    "detail": "SLK / macro test fixture",
+    "note": "A tiny text spreadsheet carries an XLM macro sheet. It reaches the same workbook emulator as a binary Excel file.",
+    "initial": "trace",
+    "artifacts": [
+      {
+        "kind": "summary",
+        "file": "summary.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "structure",
+        "file": "structure.yml",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu-file",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "trace",
+        "file": "trace.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu-emul",
+          "args": [
+            "{sample}"
+          ]
+        }
+      }
+    ],
+    "extension": "slk"
+  },
+  {
+    "id": "csv-dde",
+    "name": "f8043ca569fd67ea76bf06b07567c4f6b4534e548689d40f6c80ddad4ba7fd92",
+    "title": "CSV DDE",
+    "detail": "CSV / formula test fixture",
+    "note": "A spreadsheet formula becomes structured DDE evidence: application, topic and item, not just a suspicious row.",
+    "initial": "structure",
+    "artifacts": [
+      {
+        "kind": "summary",
+        "file": "summary.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "structure",
+        "file": "structure.yml",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu-file",
+          "args": [
+            "{sample}"
+          ]
+        }
+      }
+    ],
+    "extension": "csv"
+  },
+  {
+    "id": "publisher",
+    "name": "25b3886499f9fcb3402c1b02f3200cdcc0af03d8ebf524daed0ff647be197333",
+    "title": "Publisher",
+    "detail": "PUB / CFB inventory",
+    "note": "An Office format beyond Word and Excel: Publisher identity, 153 streams, 37 storages and embedded-object inventory.",
+    "initial": "structure",
+    "artifacts": [
+      {
+        "kind": "summary",
+        "file": "summary.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "structure",
+        "file": "structure.yml",
+        "caption": "CLI excerpt / IOCs defanged; omissions marked",
+        "source": "",
+        "run": {
+          "tool": "docu-file",
+          "args": [
+            "{sample}"
+          ]
+        }
+      }
+    ],
+    "extension": "pub"
+  },
+  {
+    "id": "outlook",
+    "name": "0c626c82fa9649ae39a8958383008d6eef15d87f63efafdb1127fe6065975aa1",
+    "title": "Outlook reminder",
+    "detail": "MSG / CVE-2023-23397 PoC",
+    "note": "Named-property mapping identifies a remote reminder sound. The CVE evidence is more specific than finding a UNC string.",
+    "initial": "structure",
+    "artifacts": [
+      {
+        "kind": "summary",
+        "file": "summary.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "structure",
+        "file": "structure.yml",
+        "caption": "CLI excerpt / IOCs defanged; omissions marked",
+        "source": "",
+        "run": {
+          "tool": "docu-file",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "detection",
+        "file": "detection.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu-detect",
+          "args": [
+            "{sample}"
+          ]
+        }
+      }
+    ],
+    "extension": "msg"
+  },
+  {
+    "id": "moniker-link",
+    "name": "1a0ae5111173961e39cb12222c215437a2ea6e4c29f39d04fbcd9e0bde94e4e6",
+    "title": "MonikerLink",
+    "detail": "EML / CVE-2024-21413 PoC",
+    "note": "MIME headers and composite-moniker link evidence share one report. Normal message parsing supports the exploit finding.",
+    "initial": "structure",
+    "artifacts": [
+      {
+        "kind": "summary",
+        "file": "summary.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "structure",
+        "file": "structure.yml",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu-file",
+          "args": [
+            "{sample}"
+          ]
+        }
+      },
+      {
+        "kind": "detection",
+        "file": "detection.txt",
+        "caption": "CLI output / IOCs defanged",
+        "source": "",
+        "run": {
+          "tool": "docu-detect",
+          "args": [
+            "{sample}"
+          ]
+        }
+      }
+    ],
+    "extension": "eml"
+  }
+]

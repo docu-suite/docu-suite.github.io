@@ -1,0 +1,80 @@
+file:
+  name: 344a1f99e4916f2b88f098735397a2b4bb02179022dadb7d482fa8a8eb429183.xls
+  sha256: 344a1f99e4916f2b88f098735397a2b4bb02179022dadb7d482fa8a8eb429183
+  size: 330752
+  container: cfb
+  format: xls
+  office_family: excel
+  metadata:
+    codepage: 1251
+    application: Microsoft Excel
+    created: 16.09.2006 00:00:00 UTC
+    modified: 10.12.2020 23:39:31 UTC
+  features:
+    vba_project: true
+    xlm_macros: true
+  inherited_features:
+    vba_project: true
+    xlm_macros: true
+  cfb:
+    sector_size: 512
+    fat_sector_count: 6
+    first_directory_sector: 1
+    root_clsid: 00020820-0000-0000-C000-000000000046
+    root_clsid_info:
+      name: Microsoft Excel 97-2003 Worksheet
+      references:
+      - hxxps[:]//strontic[.]github[.]io/xcyclopedia/library/clsid_00020820-0000-0000-C000-000000000046.html
+      notes:
+      - 'ProgID: Excel.Sheet.8'
+    stream_count: 16
+    storage_count: 3
+    entries:
+    - path: /
+      type: storage
+    - path: "/\x01CompObj"
+      type: stream
+      size: 102
+      sha256: 324b868a93eddb577c4d49a9cdea3ff6e34858a667cbe4ba717a4d79793442dc
+    - path: /Workbook
+      type: stream
+      size: 310274
+      sha256: abf04ad0872e61ca0b06855796c44be3c563e53ace5e3cf429b3d34a2171d1ea
+# [... 60 lines omitted ...]
+  vba_projects:
+  - source: 344a1f99e4916f2b88f098735397a2b4bb02179022dadb7d482fa8a8eb429183.xls
+    source_sha256: 344a1f99e4916f2b88f098735397a2b4bb02179022dadb7d482fa8a8eb429183
+    codepage: 1251
+    name: VBAProject
+    id: '{00000000-0000-0000-0000-000000000000}'
+    protected: true
+    protection:
+      cmg_len: 24
+      dpb_len: 76
+      gc_len: 16
+    entries:
+    - kind: document
+      name: ЭтаКнига
+      raw_value: ЭтаКнига/&H00000000
+    - kind: document
+      name: Лист1
+      raw_value: Лист1/&H00000000
+    - kind: document
+      name: Лист2
+      raw_value: Лист2/&H00000000
+    - kind: document
+      name: Лист3
+      raw_value: Лист3/&H00000000
+    modules:
+    - name: ЭтаКнига
+      kind: document_or_class
+      stream: ЭтаКнига
+      sha256: ca60ab2ff646c0456ed8dee227904a9128989bdcbc73d9b1cc42267b7590bf1b
+      stream_size: 2630
+      stream_sha256: 42592130d9deb1c024b81a17627e7a393152161800899c62155c4e973e265d7e
+      pcode:
+        compiled_sha256: 0846be071520c84bd1f0a1a2666ca1611da1105d856fcf179d4221601e46d547
+        version: 151
+        vba_version: 7
+        line_count: 19
+# [... 33 lines omitted ...]

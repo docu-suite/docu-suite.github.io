@@ -1,0 +1,36 @@
+Document
+  file: 2027a5acbfea586f2d814fb57a97dcfce6c9d85c2a18a0df40811006d74aa7e3.docx
+  size: 1895387 bytes
+  container: OPC/OOXML ZIP package
+  format: Word document (.docx)
+  office family: Word
+  encrypted: no
+  OOXML parts: 18
+
+Metadata
+  author: Windows User
+  last saved by: Windows User
+  application: Microsoft Office Word
+  created: 2024-01-08T13:54:00Z
+  modified: 2024-01-08T17:48:00Z
+
+Features
+  VBA project: no
+  XLM macros: unknown
+  DDE indicators: no
+  exploit indicators: no
+  embedded objects: 2
+  external relationships: 1
+
+Inherited features
+  VBA project: yes
+  XLM macros: unknown
+  DDE indicators: no
+  exploit indicators: no
+  embedded objects: 2
+  external relationships: 1
+
+Hints
+  - Dynamic document surfaces found; run `docu-emul <file>` for a unified behavior trace
+  - VBA project found in embedded content; run `docu-vba <file>` to print or unpack modules
+  - External relationships found; review remote template/link behavior

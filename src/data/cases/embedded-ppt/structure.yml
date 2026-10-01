@@ -1,0 +1,83 @@
+file:
+  name: 2027a5acbfea586f2d814fb57a97dcfce6c9d85c2a18a0df40811006d74aa7e3.docx
+  sha256: 2027a5acbfea586f2d814fb57a97dcfce6c9d85c2a18a0df40811006d74aa7e3
+  size: 1895387
+  container: ooxml_zip
+  format: docx
+  office_family: word
+  metadata:
+    author: Windows User
+    last_saved_by: Windows User
+    application: Microsoft Office Word
+    created: 2024-01-08T13:54:00Z
+    modified: 2024-01-08T17:48:00Z
+  features:
+    embedded_objects: true
+    external_relationships: true
+  inherited_features:
+    vba_project: true
+    embedded_objects: true
+    external_relationships: true
+  relationships:
+  - id: rId1
+    type: officeDocument
+    target: word/document.xml
+  - id: rId2
+    type: core-properties
+    target: docProps/core.xml
+  - id: rId3
+    type: extended-properties
+    target: docProps/app.xml
+  struct:
+# [... 66 lines omitted ...]
+  - path: word/embeddings/Microsoft_PowerPoint_97-2003_Presentation.ppt
+    sha256: 203d60fe1ebbfafc835e082774ee56088273d9455fb12ac1de2c1be410cceeec
+    content_type: application/vnd.ms-powerpoint
+    part_kind: embedded_package
+    file:
+      name: Microsoft_PowerPoint_97-2003_Presentation.ppt
+      sha256: 203d60fe1ebbfafc835e082774ee56088273d9455fb12ac1de2c1be410cceeec
+      size: 5519360
+      container: cfb
+      format: ppt
+      office_family: power_point
+      metadata:
+        codepage: 1252
+        title: TVqQAAMAAAAEAAAA[... encoded value omitted (32767 chars) ...]
+        last_saved_by: Windows User
+        modified: 08.01.2024 17:48:05 UTC
+      features:
+        vba_project: true
+      inherited_features:
+        vba_project: true
+# [... 486 lines omitted ...]
+      vba_projects:
+      - source: Microsoft_PowerPoint_97-2003_Presentation.ppt:PowerPoint Document/VbaProjectStgCompressedAtom@0x3c9cd
+        source_sha256: 68108acec7ee943dd4c7715cc99e5fc30fa690ee477ddbdbbb4d21684b695bf0
+        codepage: 1252
+        name: VBAProject
+        id: '{00000000-0000-0000-0000-000000000000}'
+        protected: true
+        protection:
+          cmg_len: 24
+          dpb_len: 76
+          gc_len: 22
+        entries:
+        - kind: module
+          name: Module1
+          raw_value: Module1
+        modules:
+        - name: Module1
+          kind: procedural
+          stream: Module1
+          sha256: b604eedcbba30009f4127dea29e7cb6ab36fb6a4b188a48481dce546d2a2b38b
+          stream_size: 5912
+          stream_sha256: b1e682eba7704e0d2fe1acd2462c63975d6fa53003c94910ae275a8a6ed31350
+          pcode:
+            compiled_sha256: fe876d3cb99ca04d3afddeee8de4b0e5b20e1e5155f73380783397ed325ca11c
+            version: 175
+            vba_version: 7
+            line_count: 43
+        warnings:
+        - extracted VBA project from PowerPoint Document VbaProjectStgCompressedAtom at offset 0x3c9cd
+# [... 46 lines omitted ...]

@@ -1,0 +1,14 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import AnalysisWorkbench from '../components/AnalysisWorkbench.astro';
+import { examples } from '../data/analysis';
+---
+<SiteLayout page="examples" title="Demo cases | docu" description="Browse saved Office document analysis results: VBA, P-code, XLM, exploits, DDE and encryption.">
+  <AnalysisWorkbench mode="examples" examples={examples} />
+</SiteLayout>
+<script>
+  import { examples } from '../data/analysis';
+  import { setupWorkbench } from '../scripts/workbench';
+  const root = document.querySelector<HTMLElement>('[data-workbench]');
+  if (root) setupWorkbench(root, { mode: 'examples', examples });
+</script>

@@ -1,0 +1,6 @@
+== Unified Trace ==
+DOC:document                                     , Load              , opened Excel SYLK spreadsheet (.slk); container: text document
+DOC:document                                     , Load              , XLM workbook loaded; entry point: Sheet1!A1
+DOC:document                                     , EmulationFlow     , XLM flow: exact; entrypoint: Sheet1!A1
+XLM:A1                                           , HostAction        , ALERT("This is a sample Excel 4 macro")
+XLM:A2                                           , End               , HALT()

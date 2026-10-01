@@ -1,0 +1,27 @@
+Document
+  file: 4783649b23f2750bdd236689d790a2182f43fca29e4e54e78ddae1664dd6baf6.slk
+  size: 1455 bytes
+  container: text document
+  format: Excel SYLK spreadsheet (.slk)
+  office family: Excel
+  encrypted: no
+
+Features
+  VBA project: no
+  XLM macros: yes
+  DDE indicators: no
+  exploit indicators: no
+  embedded objects: 0
+  external relationships: 0
+
+Inherited features
+  VBA project: no
+  XLM macros: yes
+  DDE indicators: no
+  exploit indicators: no
+  embedded objects: 0
+  external relationships: 0
+
+Hints
+  - Dynamic document surfaces found; run `docu-emul <file>` for a unified behavior trace
+  - XLM macro sheets found; run `docu-xlm trace <file>` for a trace
