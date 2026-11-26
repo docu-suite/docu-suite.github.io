@@ -32,14 +32,14 @@ The capture script reads analysis binaries from `../docu/target/debug/` and the 
 
 ## 3. Capture native output outside the repositories
 
-From the website root, choose a new private review directory outside all three repositories:
+From the website root, choose a new private review directory outside the website, engine (including its nested corpus), and detector checkouts. Its parent directory must already exist:
 
 ```sh
 node .agents/skills/demo-case/scripts/capture.mjs --case <id-or-sha256> --out <review-directory>
 node .agents/skills/demo-case/scripts/capture.mjs --all --out <another-review-directory>
 ```
 
-The script uses `inspect_case --summary-json --include-sample` only in memory to read the existing encrypted corpus archive, verifies the hash, runs the allowlisted native CLI binaries with argument arrays, and deletes temporary sample files. The sample export must never be saved or published. Raw stdout/stderr and capture metadata stay in the private review directory. No Office, macro payload, reported command, or remote URL is executed. Inspect CLI failures and stderr; a failed result must not be replaced with an old successful listing.
+The script reads the `inspect_case --summary-json --include-sample` export in memory, verifies the decoded bytes against the case hash, then writes a temporary input file for the native CLIs. It removes the temporary files after capture. The sample export must never be saved or published. Raw stdout/stderr and capture metadata stay in the private review directory. No Office, macro payload, reported command, or remote URL is executed. Inspect CLI failures and stderr; a failed result must not be replaced with an old successful listing.
 
 Use `docu` for the summary, `docu-file` for structure, `docu-emul` for unified behavior, `docu-vba` without emulation flags for source extraction, and the specific crypto/detection command when useful. Demo commands show ordinary CLI usage: do not add `--strict` or `--strict-semantics`. Those are corpus test gates, not website capture defaults. CLI invocations do not automatically inherit `case.yml`: explicitly carry over relevant options. For example, a date-gated trace needs `--env day=25`, and decrypting a fixture needs its password. Keep encryption recognition and decrypted inspection distinct. Do not add redundant isolated emulation when the unified trace already demonstrates the behavior.
 
@@ -51,7 +51,7 @@ Read the complete relevant results, including diagnostics. Compare them with the
 
 Store reviewed text under `src/data/cases/<id>/`. Keep short outputs complete. For large outputs, select original lines in their original order, keeping structural parents so fields retain their ownership. The helper includes gaps shorter than 20 lines, including at the beginning and end; only larger omissions get markers. Review those restored lines too. Mark omitted records and shortened values explicitly. Defang URL schemes, domains/IPs, and executable commands; never publish contiguous usable payload scripts or long encoded payloads. Do not replace evidence with newly written pseudo-output. Use the shared excerpt helper in `scripts/excerpt.mjs` so line selection and transformations remain reproducible, then inspect its output manually: automated masking is not a guarantee.
 
-Record each artifact in `src/data/demo-provenance.json`: capture version metadata, invocation, SHA-256 of native stdout/stderr, expanded one-based line ranges, and the published-text SHA-256. The helper preserves the original stdout ordering and inserts omission markers. Keep the exact capture metadata even if the raw private directory is later removed. The publisher updates captions to distinguish complete output from an excerpt. Link to the corpus case for independently captured output, not to a different corpus snapshot presented as identical.
+Record each artifact in `src/data/demo-provenance.json`: capture version metadata, invocation, SHA-256 of native stdout/stderr, expanded one-based line ranges, and the published-text SHA-256. The helper preserves the original stdout ordering and inserts omission markers. Keep the exact capture metadata even if the private review directory is later removed. The publisher updates captions to distinguish complete output from an excerpt. Link to the corpus case for independently captured output, not to a different corpus snapshot presented as identical.
 
 Create a private selections JSON mapping each reviewed case id to all of its artifact filenames and their ordered inclusive line ranges, for example `{"example-id":{"summary.txt":[[1,24]],"trace.txt":[[1,5],[20,24]]}}`. Select ranges from the new capture, not from an older provenance record. Preview the ranges, then publish them locally:
 
@@ -59,7 +59,7 @@ Create a private selections JSON mapping each reviewed case id to all of its art
 node .agents/skills/demo-case/scripts/publish.mjs --review <capture-directory> --selections <reviewed-ranges.json>
 ```
 
-This updates the selected text files, inventory captions, and provenance, not Git or the hosted site. It rejects failed captures, changed command arguments, unreviewed stderr, omitted trace warnings, and invalid ranges. Review the resulting text and diff before accepting it. Updating the excerpt transformation itself requires refreshing affected outputs and their provenance.
+This updates the selected text files, inventory captions, and provenance, not Git or the hosted site. It rejects failed captures, changed command arguments, any nonempty stderr, omitted trace diagnostics checked by the publisher, and invalid ranges. Reading stderr does not override the check. Review the resulting text and diff before accepting it. Updating the excerpt transformation itself requires refreshing affected outputs and their provenance.
 
 Published-text and excerpt-helper hashes use LF line endings so Git's Windows checkout conversion does not invalidate them; native stdout/stderr hashes retain the captured bytes.
 
@@ -71,6 +71,6 @@ npm test
 npm run build
 ```
 
-Check every affected case and output in `/examples/#case-<id>-<kind>` at desktop and mobile widths: no missing text, lost warnings, overflowing page layout, or stale commands. Check selection, copy/download controls, and text-only rendering. If `stomping` changes, also inspect the home-page hero, which reuses it. Do not change highlighting rules just to make a particular sample look more malicious.
+Check every affected case and output in `/examples/#case-<id>-<kind>` at desktop and mobile widths: no missing text, lost warnings, overflowing page layout, or stale commands. Check selection, copy/download controls, and text-only rendering. If `stomping` changes, also inspect the home-page hero, which reuses it. The sample requests PuTTY; that request is not evidence that PuTTY is malicious. Do not change highlighting rules just to make a particular sample look more malicious.
 
 Report cases refreshed, observed changes in claims/behavior, failures or limitations, checks run, and whether the corpus or engine was changed. A successful build does not prove the analytical claim.
