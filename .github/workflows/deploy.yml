@@ -31,7 +31,9 @@ jobs:
           ref: master
           path: .engine
       - run: rustup target add wasm32-unknown-unknown
+        working-directory: .engine
       - run: cargo install wasm-bindgen-cli --version 0.2.126 --locked
+        working-directory: .engine
       - run: node .engine/docu-wasm/build.mjs ./public/wasm
       - run: npm run check
       - run: npm run build
