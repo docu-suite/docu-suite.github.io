@@ -46,9 +46,6 @@ export function highlightOutput(kind: OutputKind, text: string): HighlightedLine
       const event = /^(?:[A-Za-z][\w-]*:[^,]*,\s*)?(RuntimeWarning|SemanticViolation|HostAction)(?:\s*[:,]\s*|\s+)(.*)$/.exec(line);
       if (event?.[1] === 'RuntimeWarning' || event?.[1] === 'SemanticViolation') tone = 'warning';
       else if (event?.[1] === 'HostAction' && highRiskAction(event[2])) tone = 'danger';
-    } else if (kind === 'detection') {
-      if (/^\s*- docu_cve_\d{4}_\d+(?:_|$)/.test(line)) tone = 'danger';
-      else if (/^\s*verdict: suspicious$|^\s*- docu_/.test(line)) tone = 'warning';
     }
     return { text, tone };
   });

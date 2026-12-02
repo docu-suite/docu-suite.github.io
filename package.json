@@ -6,6 +6,7 @@
   "repository": "github:docu-suite/docu-suite.github.io",
   "type": "module",
   "scripts": {
+    "brand:generate": "node scripts/generate-brand.mjs",
     "dev": "astro dev --host 127.0.0.1",
     "check": "astro check",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",

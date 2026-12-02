@@ -48,23 +48,7 @@ file:
     name: VBAProject
     id: '{00000000-0000-0000-0000-000000000000}'
     protected: true
-    protection:
-      cmg_len: 24
-      dpb_len: 76
-      gc_len: 16
-    entries:
-    - kind: document
-      name: ЭтаКнига
-      raw_value: ЭтаКнига/&H00000000
-    - kind: document
-      name: Лист1
-      raw_value: Лист1/&H00000000
-    - kind: document
-      name: Лист2
-      raw_value: Лист2/&H00000000
-    - kind: document
-      name: Лист3
-      raw_value: Лист3/&H00000000
+# [... 34 lines omitted ...]
     modules:
     - name: ЭтаКнига
       kind: document_or_class

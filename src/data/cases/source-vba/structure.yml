@@ -44,6 +44,12 @@ file:
       sha256: 978d1e056b7d751a23f9d6a395c8557ee09033335c7860a214b7b47e3c3ec9a4
       stream_size: 633
       stream_sha256: 3f64a0d021240cedcdd1baa74d5dbd813e0d62b98181c37338c35bcc30041f10
+    - name: Start
+      kind: document_or_class
+      stream: Start
+      sha256: 7e5784eedf5f491282e9f6518d67f6990a0269d6969317893c4ebdc38561cdc1
+      stream_size: 168
+      stream_sha256: 6316d5b55e56750ecf6b88bb0533117805a11ed7cab6325263e25ebd9e39a110
     - name: Learn more
       kind: document_or_class
       stream: Learn more

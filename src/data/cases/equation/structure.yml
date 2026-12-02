@@ -47,9 +47,9 @@ file:
       - cve: CVE-2018-0798
         location: cfb/EqUaTiON natiVE
         evidence:
-        - CFB byte stream; recovered CFB stream /EqUaTiON natiVE; embedded MTEF block; MTEF version 3 at payload offset 0x1c
+        - CFB byte stream; recovered CFB stream /EqUaTiON natiVE; MTEF version 3 at payload offset 0x1c
         - MATRIX record at payload offset 0x23
-        - NumberOfRows=0xec copies 60 bytes into 8-byte RowPartitionLineTypes buffer
+        - NumberOfRows=0xec copies 60 bytes into an 8-byte row-partition buffer
       cfb:
         sector_size: 512
         fat_sector_count: 1

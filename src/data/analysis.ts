@@ -1,6 +1,6 @@
 import savedCases from './demo-cases.json';
 
-export type OutputKind = 'summary' | 'structure' | 'trace' | 'source' | 'json' | 'crypto' | 'detection';
+export type OutputKind = 'summary' | 'structure' | 'trace' | 'source' | 'json' | 'crypto';
 export type Artifact = {
   kind: OutputKind;
   label: string;
@@ -35,7 +35,6 @@ const labels: Record<OutputKind, string> = {
   source: 'Extracted VBA source',
   json: 'Summary / JSON',
   crypto: 'docu-crypto / password',
-  detection: 'docu-detect / findings',
 };
 
 const cases = savedCases as SavedCase[];

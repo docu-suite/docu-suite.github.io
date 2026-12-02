@@ -27,8 +27,8 @@ const actualOutput = path.join(realpathSync(path.dirname(output)), path.basename
 const repositories = [site, docu, existsSync(detectorPath) ? realpathSync(detectorPath) : path.resolve(detectorPath)];
 if (repositories.some(root => within(root, actualOutput))) throw new Error('Raw reports must stay outside the website, engine, and detector repositories.');
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
-const executable = tool => path.join(tool === 'docu-detect' ? detectorPath : docu, 'target/debug', `${tool}${process.platform === 'win32' ? '.exe' : ''}`);
-const allowed = new Set(['docu', 'docu-file', 'docu-emul', 'docu-vba', 'docu-crypto', 'docu-detect']);
+const executable = tool => path.join(docu, 'target/debug', `${tool}${process.platform === 'win32' ? '.exe' : ''}`);
+const allowed = new Set(['docu', 'docu-file', 'docu-emul', 'docu-vba', 'docu-crypto', 'docu-xlm']);
 const cases = JSON.parse(readFileSync(path.join(site, 'src/data/demo-cases.json'), 'utf8'))
   .filter(c => values.all || c.id === values.case || c.name === values.case);
 if (!cases.length) throw new Error('No demo case matches the requested id/hash.');
@@ -60,10 +60,8 @@ function revision(root) {
 }
 
 const tools = [...new Set(['inspect_case', ...cases.flatMap(c => c.artifacts.map(a => a.run.tool))])].sort();
-const detector = tools.includes('docu-detect') ? revision(realpathSync(detectorPath)) : undefined;
 const provenance = {
   capturedAt: new Date().toISOString(), engine: revision(docu), corpus: revision(corpus),
-  ...(detector ? { detector } : {}),
   binaries: Object.fromEntries(tools.map(tool => [tool, sha256(readFileSync(executable(tool)))])),
 };
 mkdirSync(output, { mode: 0o700 });
@@ -105,7 +103,7 @@ try {
   if (path.dirname(temporary) !== realpathSync(tmpdir()) || !path.basename(temporary).startsWith('docu-demo-samples-')) throw new Error('Unexpected cleanup path.');
   rmSync(temporary, { recursive: true, force: true });
 }
-if (JSON.stringify(revision(docu)) !== JSON.stringify(provenance.engine) || JSON.stringify(revision(corpus)) !== JSON.stringify(provenance.corpus) || (detector && JSON.stringify(revision(detectorPath)) !== JSON.stringify(detector))) {
+if (JSON.stringify(revision(docu)) !== JSON.stringify(provenance.engine) || JSON.stringify(revision(corpus)) !== JSON.stringify(provenance.corpus)) {
   throw new Error('Source checkout changed during capture; recapture before publishing.');
 }
 if (failures.length) {

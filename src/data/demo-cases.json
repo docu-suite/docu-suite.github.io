@@ -4,7 +4,7 @@
     "name": "e52c64d6ae0b0d46d3209697fac915754c5918577c5d1a15d814cc151b4ed121",
     "title": "VBA stomping",
     "detail": "DOCM / source vs P-code",
-    "note": "Source: a message box. P-code: download, save, run. This PuTTY demo exposes a source/P-code mismatch, not maliciousness of PuTTY.",
+    "note": "The visible AutoOpen procedures show a message box. Emulation follows the compiled ThisDocument::AutoOpen instead: it requests PuTTY, saves the response and calls Run. The mismatch is the finding, not PuTTY itself.",
     "initial": "trace",
     "artifacts": [
       {
@@ -46,7 +46,7 @@
       {
         "kind": "source",
         "file": "source.vba",
-        "caption": "CLI excerpt / IOCs defanged; omissions marked",
+        "caption": "CLI output / IOCs defanged",
         "source": "",
         "run": {
           "tool": "docu-vba",
@@ -206,7 +206,7 @@
     "name": "2027a5acbfea586f2d814fb57a97dcfce6c9d85c2a18a0df40811006d74aa7e3",
     "title": "Embedded PPT",
     "detail": "DOCX / nested PowerPoint",
-    "note": "The macro lives inside an embedded presentation. Call-graph inference finds a path; the trace keeps its uncertainty visible.",
+    "note": "A Word document embeds a PowerPoint presentation with compiled VBA. No Office entrypoint was identified. A call-graph-inferred path reaches code that builds a scheduled-task command.",
     "initial": "trace",
     "artifacts": [
       {
@@ -349,7 +349,7 @@
     "name": "2702aafa7cbacf3d6d83653847f12e2cbe68c7cd943442bb761d6b1eb99495a5",
     "title": "Date-gated XLM",
     "detail": "XLS / emulated day = 25",
-    "note": "This decoder depends on DAY(NOW()). Setting the emulated day to 25 reveals the next stage without changing the sample.",
+    "note": "Set the emulated day to 25 without changing the workbook. The trace then shows the decoded stage writing a file and requesting execution.",
     "initial": "trace",
     "artifacts": [
       {
@@ -453,7 +453,7 @@
     "name": "344a1f99e4916f2b88f098735397a2b4bb02179022dadb7d482fa8a8eb429183",
     "title": "VBA meets XLM",
     "detail": "XLS / cross-language flow",
-    "note": "XLM resolves a VBA entrypoint while P-code exposes a download call. The preview warning distinguishes partial execution.",
+    "note": "XLM calls a VBA procedure that requests a download. The separate P-code listing is a preview: the emulator did not find a compiled entrypoint.",
     "initial": "trace",
     "artifacts": [
       {
@@ -500,7 +500,7 @@
     "name": "4dd072326c89842129884f2c08c7f36d2b0bb11cda79987db5c9cbd927869d32",
     "title": "Equation exploit",
     "detail": "XLSX / CVE-2018-0798",
-    "note": "An embedded Equation object copies 60 bytes into an 8-byte MTEF buffer. Structural evidence identifies CVE-2018-0798.",
+    "note": "The workbook summary flags an exploit. Follow the embedded Equation Editor object in docu-file to see the structural evidence for CVE-2018-0798.",
     "initial": "structure",
     "artifacts": [
       {
@@ -526,18 +526,6 @@
             "{sample}"
           ]
         }
-      },
-      {
-        "kind": "detection",
-        "file": "detection.txt",
-        "caption": "CLI output / IOCs defanged",
-        "source": "",
-        "run": {
-          "tool": "docu-detect",
-          "args": [
-            "{sample}"
-          ]
-        }
       }
     ],
     "extension": "xlsx"
@@ -547,7 +535,7 @@
     "name": "4a07fc55279b8bdb3566cb8e289d07785fdd5694bde1956caa01a6cb93aff6ed",
     "title": "Shell link",
     "detail": "LNK / NTLM leak PoC",
-    "note": "A remote target and local icon match two CVE-specific structures. Parsed shortcut fields expose the NTLM leak pattern.",
+    "note": "A remote target and a local icon match two known NTLM credential leak patterns. The report identifies the shortcut fields; it does not observe a network connection.",
     "initial": "structure",
     "artifacts": [
       {
@@ -573,18 +561,6 @@
             "{sample}"
           ]
         }
-      },
-      {
-        "kind": "detection",
-        "file": "detection.txt",
-        "caption": "CLI output / IOCs defanged",
-        "source": "",
-        "run": {
-          "tool": "docu-detect",
-          "args": [
-            "{sample}"
-          ]
-        }
       }
     ],
     "extension": "lnk"
@@ -594,7 +570,7 @@
     "name": "00bc76898f07f18122f386b890d79c9338d223a5b5c89213a4bbf1040bccfa28",
     "title": "Nested RTF objects",
     "detail": "RTF / nested containers",
-    "note": "Obfuscated object data, a damaged CFB and a Word document inside RTF. Recovery warnings remain part of the result.",
+    "note": "The RTF carries obfuscated object data. The report identifies an embedded object with class Word.Document.12 and records where the CFB reader had to recover damaged structure.",
     "initial": "structure",
     "artifacts": [
       {
@@ -772,18 +748,6 @@
             "{sample}"
           ]
         }
-      },
-      {
-        "kind": "detection",
-        "file": "detection.txt",
-        "caption": "CLI output / IOCs defanged",
-        "source": "",
-        "run": {
-          "tool": "docu-detect",
-          "args": [
-            "{sample}"
-          ]
-        }
       }
     ],
     "extension": "msg"
@@ -815,18 +779,6 @@
         "source": "",
         "run": {
           "tool": "docu-file",
-          "args": [
-            "{sample}"
-          ]
-        }
-      },
-      {
-        "kind": "detection",
-        "file": "detection.txt",
-        "caption": "CLI output / IOCs defanged",
-        "source": "",
-        "run": {
-          "tool": "docu-detect",
           "args": [
             "{sample}"
           ]

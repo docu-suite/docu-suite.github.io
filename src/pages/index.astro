@@ -5,26 +5,25 @@ import CopyButton from '../components/CopyButton.astro';
 import Hero from '../components/Hero.astro';
 
 const repo = 'https://github.com/docu-suite/docu';
-const build = `git clone ${repo}.git\ncd docu\ncargo build --release --workspace`;
+const install = `git clone ${repo}.git\ncd docu\ncargo install --path docu --locked`;
 const formats = [
   { name: 'Office documents', detail: 'Word, Excel, PowerPoint', extensions: '.doc .docx .docm .xls .xlsx .xlsm .xlsb .ppt .pptx .pptm', icon: FileText },
-  { name: 'Containers & attachments', detail: 'Outlook, RTF, OneNote, Publisher', extensions: '.msg .eml .rtf .one .pub', icon: Layers },
-  { name: 'Beyond the extension', detail: 'Macro sheets, DDE, objects, shortcuts', extensions: '.slk .csv .lnk .url + embedded OLE', icon: FileArchive },
+  { name: 'Mail and other Office files', detail: 'Outlook items and templates, MIME email, RTF, OneNote, Publisher', extensions: '.msg .oft .tpl .eml .rtf .one .pub', icon: Layers },
+  { name: 'Text spreadsheets and shortcuts', detail: 'SYLK, CSV, Windows Shell Links and Internet Shortcuts', extensions: '.slk .csv .lnk .url', icon: FileArchive },
 ];
 const tools = [
   { name: 'docu', icon: Search, title: 'Get your bearings', description: 'Identify the document and its features. Find the next useful command.' },
   { name: 'docu-file', icon: FileScan, title: 'Look inside', description: 'Follow embedded objects, relationships, anomalies and exploit evidence.' },
-  { name: 'docu-emul', icon: Terminal, title: 'Recover behavior', description: 'Trace source VBA, compiled P-code and XLM in one document context.' },
-  { name: 'docu-detect', icon: ShieldCheck, title: 'Match the evidence', description: 'Detect suspicious patterns in structured document data and emulation results.' },
+  { name: 'docu-emul', icon: Terminal, title: 'Recover behavior', description: 'Trace VBA, P-code and XLM together. Use docu-vba or docu-xlm to inspect one runtime.' },
   { name: 'docu-crypto', icon: KeyRound, title: 'Open encrypted files', description: 'Verify or recover passwords, decrypt supported Office formats and export hashes for hashcat.' },
+  { name: 'docu-detect', icon: ShieldCheck, title: 'In development', description: 'A separate tool for matching rules against analysis results. Not included in the CLI suite.', inDevelopment: true },
 ];
 const gems = [
   {
     icon: Boxes, title: 'A reusable Rust toolkit',
     paragraphs: [
-      'Cross-platform crates and CLIs, with selected components also running in WASM.',
-      'No unsafe blocks in first-party Rust. Host actions are emulated without executing Office, shell commands or payloads.',
-      'Distribution of crates and CLI tools through crates.io is planned.',
+      'Use the engine from Rust or Python, run the native CLI tools, or get a static summary in the browser with WebAssembly.',
+      'Emulated host actions appear in the trace without starting Office, running shell commands or executing payloads.',
     ],
   },
   {
@@ -59,7 +58,7 @@ const gems = [
     icon: Bot, title: 'AI maintenance',
     paragraphs: [
       'AI tools assist with code development, result validation and automated testing.',
-      'CI agents and agent harnesses are planned to make ongoing maintenance and regression checks more efficient.',
+      'Contributors review the results. CI tests the suite on Windows, Linux and macOS.',
     ],
   },
 ];
@@ -70,7 +69,7 @@ const gems = [
       <section class="workflow-section" aria-labelledby="workflow-title">
         <div class="wrap">
           <div class="section-topline"><h2 id="workflow-title" class="eyebrow section-title">CLI tools</h2><a href={`${repo}#cli-tools`} target="_blank" rel="noreferrer" class="quiet-link">All tools <ArrowUpRight size={15} /></a></div>
-          <div class="workflow-grid">{tools.map(tool => <article class="workflow-item"><tool.icon size={23} stroke-width={1.6} /><code>{tool.name}</code><h3>{tool.title}</h3><p>{tool.description}</p></article>)}</div>
+          <div class="workflow-grid">{tools.map(tool => <article class="workflow-item" data-tool={tool.name} data-in-development={tool.inDevelopment || undefined}><tool.icon size={23} stroke-width={1.6} /><code>{tool.name}</code><h3>{tool.title}</h3><p>{tool.description}</p></article>)}</div>
         </div>
       </section>
       <section id="formats" class="formats-section section-anchor" aria-labelledby="formats-title">
@@ -90,8 +89,12 @@ const gems = [
 
       <section id="start" class="start-section section-anchor" aria-labelledby="start-title">
         <div class="wrap start-grid">
-          <div><h2 id="start-title" class="eyebrow section-title">Getting tools</h2><p>Build the suite, then start with a quick summary of a document you want to understand.</p><div class="start-meta"><Check size={16} /> Rust 1.91 or newer <span>/</span> Apache-2.0</div><a class="text-action" href={repo} target="_blank" rel="noreferrer">Source &amp; documentation <ArrowUpRight size={17} /></a></div>
-          <div class="install-terminal"><div class="install-title"><span>Build from source</span><CopyButton text={build} label="Copy build commands" /></div><pre><code>{build}</code></pre><div class="install-run"><span class="subtle">Then inspect a document</span><div><code>./target/release/docu path/to/document.docm</code><CopyButton text="./target/release/docu path/to/document.docm" /></div></div></div>
+          <div><h2 id="start-title" class="eyebrow section-title">Getting tools</h2>
+            <p>Download the CLI tools for Windows x64, Linux x64 or macOS arm64, or install them from source.</p>
+            <div class="start-meta"><Check size={16} /> Source build: Rust 1.99+ <span>/</span> Apache-2.0</div>
+            <div class="install-links"><a class="text-action" href={`${repo}/releases`}>CLI downloads <ArrowUpRight size={15} /></a><a class="text-action" href={`${repo}/tree/HEAD/docu-python#readme`}>Python API &amp; wheels <ArrowUpRight size={15} /></a></div>
+          </div>
+          <div class="install-terminal"><div class="install-title"><span>Install from source</span><CopyButton text={install} label="Copy install commands" /></div><pre><code>{install}</code></pre><div class="install-run"><span class="subtle">Then inspect a document</span><div><code>docu path/to/document.docm</code><CopyButton text="docu path/to/document.docm" /></div></div></div>
         </div>
       </section>
       <section class="scope-note"><div class="wrap"><span class="eyebrow">Made for research</span><p>A tool for malware research and triage. Results expose recovery warnings and unresolved behavior. Use them as evidence for investigation; docu is not a primary, bypass-resistant detection engine.</p></div></section>

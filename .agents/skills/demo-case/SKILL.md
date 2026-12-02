@@ -5,7 +5,7 @@ description: Add or refresh docu-site demo cases from a corpus SHA-256 using cur
 
 # Prepare a demo case
 
-The website lives beside `../docu`; its corpus is `../docu/docu-set/tests/public/<sha256>/`. Detection outputs additionally require the sibling `../docu-detect` repository. Read this site's AGENTS.md and the relevant engine/corpus/detector AGENTS.md files. Use the corpus investigation skill for missing samples or engine bugs, not as a reason to expand a website refresh into an engine refactor.
+The website lives beside `../docu`; its corpus is `../docu/docu-set/tests/public/<sha256>/`. Capture only core suite output. For exploit findings use the case's `docu-file` structure report. Read the site, engine and corpus AGENTS.md files. Use the corpus investigation skill for missing samples or engine bugs, not as a reason to expand a website refresh into an engine refactor.
 
 ## 1. Identify the case and its claim
 
@@ -22,17 +22,11 @@ cargo build --workspace --bins --locked
 cargo build --manifest-path docu-set/Cargo.toml --bin inspect_case --target-dir target --locked
 ```
 
-For examples with detection output, also build from `../docu-detect`:
-
-```sh
-cargo build --workspace --bins --locked
-```
-
-The capture script reads analysis binaries from `../docu/target/debug/` and the detector from `../docu-detect/target/debug/`. Do not use a stale detector executable left in the old engine target directory. Do not use a stale executable after changing sources. Fix local toolchain configuration as described in the engine's CONTRIBUTING.md, not by changing global settings. Capture metadata records the commit, dirty state, source fingerprint, and binary hashes for the relevant repositories; a dirty checkout is not the same as its HEAD commit. A repository without any commits is recorded with a null commit and its source fingerprint.
+The capture script reads binaries from `../docu/target/debug/`. Rebuild after changing sources. Fix local toolchain configuration as described in the engine's CONTRIBUTING.md, not by changing global settings. Capture metadata records the commit, dirty state, source fingerprint, and binary hashes; a dirty checkout is not the same as its HEAD commit.
 
 ## 3. Capture native output outside the repositories
 
-From the website root, choose a new private review directory outside the website, engine (including its nested corpus), and detector checkouts. Its parent directory must already exist:
+From the website root, choose a new private review directory outside all project repositories. Its parent directory must already exist:
 
 ```sh
 node .agents/skills/demo-case/scripts/capture.mjs --case <id-or-sha256> --out <review-directory>
@@ -41,7 +35,7 @@ node .agents/skills/demo-case/scripts/capture.mjs --all --out <another-review-di
 
 The script reads the `inspect_case --summary-json --include-sample` export in memory, verifies the decoded bytes against the case hash, then writes a temporary input file for the native CLIs. It removes the temporary files after capture. The sample export must never be saved or published. Raw stdout/stderr and capture metadata stay in the private review directory. No Office, macro payload, reported command, or remote URL is executed. Inspect CLI failures and stderr; a failed result must not be replaced with an old successful listing.
 
-Use `docu` for the summary, `docu-file` for structure, `docu-emul` for unified behavior, `docu-vba` without emulation flags for source extraction, and the specific crypto/detection command when useful. Demo commands show ordinary CLI usage: do not add `--strict` or `--strict-semantics`. Those are corpus test gates, not website capture defaults. CLI invocations do not automatically inherit `case.yml`: explicitly carry over relevant options. For example, a date-gated trace needs `--env day=25`, and decrypting a fixture needs its password. Keep encryption recognition and decrypted inspection distinct. Do not add redundant isolated emulation when the unified trace already demonstrates the behavior.
+Use `docu` for the summary, `docu-file` for structure, `docu-emul` for unified behavior, `docu-vba` without emulation flags for source extraction, and `docu-crypto` for password checks. Demo commands show ordinary CLI usage: do not add `--strict` or `--strict-semantics`. Those are corpus test gates, not website capture defaults. CLI invocations do not automatically inherit `case.yml`: explicitly carry over relevant options. For example, a date-gated trace needs `--env day=25`, and decrypting a fixture needs its password. Keep encryption recognition and decrypted inspection distinct. Do not add redundant isolated emulation when the unified trace already demonstrates the behavior.
 
 This capture path does not modify corpus goldens. If corpus snapshots themselves need updating, follow docu-set's review-snapshots skill separately, select exact cases, and review those changes before accepting them.
 

@@ -13,9 +13,15 @@ npm run dev
 
 Open the URL printed by Astro, normally `http://127.0.0.1:4321/`. The home page and gallery work without the engine or corpus checkout.
 
+## Brand assets
+
+[docu-transparent.svg](public/brand/docu-transparent.svg) is the editable mark used on the page. The generator frames the same drawing on dark green for favicons, home-screen icons and link previews. Use [docu-dark-green-512.png](public/brand/docu-dark-green-512.png) for a GitHub avatar. After editing the mark, run `npm run brand:generate` with ImageMagick 7 to regenerate both sets. The normal site build uses the checked-in assets and does not require ImageMagick.
+
 ## Saved demo cases
 
 The [case inventory](src/data/demo-cases.json) defines the gallery and the CLI arguments shown with each output. The home page reuses one featured case. [Saved excerpts](src/data/cases/) contain reviewed text, not sample files. [Capture provenance](src/data/demo-provenance.json) ties each excerpt to the tool invocation, source revisions, and output hashes.
+
+The gallery uses the core suite only. For structural exploit findings, see the `docu-file` output of the relevant case.
 
 Follow the [demo-case skill](.agents/skills/demo-case/SKILL.md) to add a case or refresh its results against a new engine revision. It covers the required checkouts, private capture, review, and local publication. Do not put raw samples or unreviewed reports in this repository. The [highlighting rules](src/scripts/output-highlighting.ts) emphasize findings in the captured output; color is not a verdict on a document.
 

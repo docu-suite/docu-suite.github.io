@@ -24,14 +24,7 @@ file:
     name: Project
     id: '{2DE21ED8-BA05-43B4-8CCF-C09F0A6136A2}'
     protected: true
-    protection:
-      cmg_len: 24
-      dpb_len: 20
-      gc_len: 22
-    entries:
-    - kind: document
-      name: ThisDocument
-      raw_value: ThisDocument/&H00000000
+# [... 30 lines omitted ...]
     possible_vba_stomping: true
     modules:
     - name: ThisDocument

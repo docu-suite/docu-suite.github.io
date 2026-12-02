@@ -25,7 +25,7 @@ test('the featured trace distinguishes warnings, calls and dangerous host operat
 test('blue is limited to summary headings and YAML section keys', () => {
   assert.deepEqual(tones('summary', 'Document\n  file: example.doc\nInherited features'), ['heading', '', 'heading']);
   assert.deepEqual(tones('structure', 'file:\n  features:\n    vba_project: true'), ['heading', 'heading', '']);
-  for (const kind of ['trace', 'source', 'json', 'crypto', 'detection']) {
+  for (const kind of ['trace', 'source', 'json', 'crypto']) {
     assert.ok(tones(kind, 'Document\nFeatures\nfile:\nDetections:').every(tone => tone !== 'heading'));
   }
 });
@@ -34,14 +34,12 @@ test('native padded trace columns and defanged URL separators retain the same me
   assert.deepEqual(tones('trace', 'VBA:Module:1 , HostAction        , Shell("example")\nVBA:Module:2 , RuntimeWarning    , incomplete model'), ['danger', 'warning']);
   assert.equal(tones('trace', 'VBA:Module:1 , HostAction        , req[MSXML2.ServerXMLHTTP].Open("GET", "hxxps[:]//example[.]invalid/", 0)')[0], 'danger');
   assert.equal(tones('trace', 'VBA:Module:1 , HostAction        , ALERT("example")')[0], '');
-  assert.equal(tones('detection', '  verdict: suspicious')[0], 'warning');
 });
 
 test('confirmed exploit fields are red, not an arbitrary CVE mention or negative flag', () => {
   assert.deepEqual(tones('summary', 'Features\n  exploit indicators: no\n  exploit indicators: yes'), ['heading', '', 'danger']);
   assert.deepEqual(tones('summary', 'Metadata\n  subject: CVE-2025-12345\nExploits\n  - CVE-2025-12345 at example'), ['heading', '', 'heading', 'danger']);
   assert.deepEqual(tones('structure', 'subject: CVE-2025-12345\nexploits:\n  - cve: CVE-2025-12345\nexploit_indicators: false'), ['', 'heading', 'danger', '']);
-  assert.deepEqual(tones('detection', 'verdict: suspicious\nDetections:\n  - docu_cve_2025_12345_example\n  - docu_equation_editor_ole_object'), ['warning', '', 'danger', 'warning']);
 });
 
 test('warnings and suspicious flags are yellow; metadata and source remain neutral', () => {
@@ -82,7 +80,7 @@ test('only explicit host sinks are red, not every HostAction or an API name in t
 
 test('highlighting preserves every byte of the output text', () => {
   const text = '  <script>inert</script>\n"CVE-2025-12345"\n\n';
-  for (const kind of ['summary', 'structure', 'trace', 'source', 'json', 'crypto', 'detection']) {
+  for (const kind of ['summary', 'structure', 'trace', 'source', 'json', 'crypto']) {
     assert.equal(highlightOutput(kind, text).map(line => line.text).join('\n'), text);
   }
 });

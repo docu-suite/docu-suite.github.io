@@ -26,14 +26,7 @@ file:
     name: Teri
     id: '{00000000-0000-0000-0000-000000000000}'
     protected: true
-    protection:
-      cmg_len: 24
-      dpb_len: 74
-      gc_len: 18
-    entries:
-    - kind: document
-      name: ThisDocument
-      raw_value: ThisDocument/&H00000000
+# [... 39 lines omitted ...]
     modules:
     - name: ThisDocument
       kind: document_or_class

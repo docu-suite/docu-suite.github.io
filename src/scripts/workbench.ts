@@ -88,7 +88,7 @@ export function setupWorkbench(root: HTMLElement, config: WorkbenchConfig) {
     clearTimeout(copyTimer);
     if (artifact) {
       element('command').textContent = artifact.command;
-      element('prompt').hidden = artifact.kind === 'source' || artifact.kind === 'json';
+      element('prompt').hidden = artifact.kind === 'source' || artifact.kind === 'json' || (mode === 'file' && strict.checked);
       const text = artifact.text.length > 64_000 ? `${artifact.text.slice(0, 64_000)}\n[Display shortened.${downloadButton ? ' Download output for the full result.' : ''}]` : artifact.text;
       const code = element('text');
       const fragment = document.createDocumentFragment();
@@ -159,7 +159,7 @@ export function setupWorkbench(root: HTMLElement, config: WorkbenchConfig) {
             initial: 'summary',
             note: 'Analyzed locally. No upload or execution. Browser mode provides static summaries only; missing indicators do not prove safety.',
             artifacts: [
-              { kind: 'summary', label: 'docu / summary', command: `docu ${JSON.stringify(file.name)}`, text: report.output, caption },
+              { kind: 'summary', label: 'docu / summary', command: strictMode ? 'DocumentSummary (strict)' : `docu ${JSON.stringify(file.name)}`, text: report.output, caption },
               { kind: 'json', label: 'Summary / JSON', command: 'DocumentSummary', text: JSON.stringify(report.summary, null, 2), caption },
             ],
           };
@@ -250,12 +250,15 @@ export function setupWorkbench(root: HTMLElement, config: WorkbenchConfig) {
       location.replace(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/analysis/${location.search}`);
       return;
     }
-    const target = examples.findIndex(item => location.hash === `#case-${item.id}` || item.artifacts.some(artifact => location.hash === `#case-${item.id}-${artifact.kind}`));
+    // Keep bookmarks to retired detector outputs on the same case.
+    const hash = location.hash.replace(/-detection$/, '-structure');
+    const target = examples.findIndex(item => hash === `#case-${item.id}` || item.artifacts.some(artifact => hash === `#case-${item.id}-${artifact.kind}`));
     if (target >= 0) {
       index = target;
       const example = examples[index];
-      const artifact = example.artifacts.find(item => location.hash === `#case-${example.id}-${item.kind}`);
+      const artifact = example.artifacts.find(item => hash === `#case-${example.id}-${item.kind}`);
       selections.set(example.id, artifact?.kind ?? example.initial);
+      if (hash !== location.hash) address();
     } else if (/^#panel-(pcode|source|evidence)$/.test(location.hash)) {
       index = examples.findIndex(item => item.id === 'stomping');
       selections.set('stomping', location.hash === '#panel-pcode' ? 'trace' : location.hash === '#panel-source' ? 'source' : 'structure');

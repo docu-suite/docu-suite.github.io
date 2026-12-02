@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="860" viewBox="198 193 860 860" role="img" aria-labelledby="title">
+  <title id="title">docu: folded document above a terminal prompt</title>
+  <g fill="#c6efd9">
+    <path fill-rule="evenodd" d="M266 270H822L990 438V679H266Z M822 306L954 438H822Z"/>
+    <path d="M599 976H198V705H1058V976H834V946H1026V733H230V946H599Z"/>
+    <path d="M371 746H390L527 819V850L390 922H371V871L441 834L371 797Z"/>
+    <path d="M624 919H809V976H624Z"/>
+  </g>
+</svg>

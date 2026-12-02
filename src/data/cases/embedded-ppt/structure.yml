@@ -58,14 +58,7 @@ file:
         name: VBAProject
         id: '{00000000-0000-0000-0000-000000000000}'
         protected: true
-        protection:
-          cmg_len: 24
-          dpb_len: 76
-          gc_len: 22
-        entries:
-        - kind: module
-          name: Module1
-          raw_value: Module1
+# [... 25 lines omitted ...]
         modules:
         - name: Module1
           kind: procedural
